@@ -57,10 +57,20 @@ h1{font-size:clamp(1.75rem,5.4vw,4.25rem);line-height:.98;letter-spacing:-.035em
 h2{font-size:2rem;line-height:1.1;letter-spacing:-.02em;font-weight:750}
 .projects .wrap p{margin-top:.4rem;opacity:.8}
 .close,.step button{background:none;border:1.5px solid currentColor;border-radius:4px}
-.track{list-style:none;display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain;
-  --edge:max(1.5rem,(100vw - 1180px)/2);scroll-padding-inline:var(--edge);margin:0;padding:1.35rem 0 .5rem}
+.rail{position:relative;margin-top:1.35rem;--card:min(330px,70vw)}
+.track{list-style:none;display:flex;gap:1.5rem;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 -6px;padding:6px;scroll-padding-inline:6px}
 .track::-webkit-scrollbar{display:none}
-.track li{flex:0 0 calc(min(330px,70vw) + 1.5rem);padding-right:1.5rem;scroll-snap-align:start}
+.track li{flex:0 0 var(--card);scroll-snap-align:start}
+/* The arrows sit level with the middle of the pictures. */
+.arrow{position:absolute;z-index:2;top:calc(6px + var(--card)*9/32);width:2.5rem;height:2.5rem;margin-top:-1.25rem;padding:0;border:0;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;box-shadow:0 3px 12px rgb(0 0 0/.4);transition:opacity .25s,visibility .25s}
+.arrow svg{width:1.15rem;height:1.15rem;fill:none;stroke:currentColor;stroke-width:2.75;stroke-linecap:round;stroke-linejoin:round}
+.arrow.left{left:-1.1rem}.arrow.right{right:-1.1rem}
+.arrow:disabled{opacity:0;visibility:hidden}
+.arrow:hover{background:#fce99a}
+/* The right arrow pulses twice, rests 5 seconds, and repeats while there is more to see. */
+.arrow.right:not(:disabled){animation:flash 7s ease-in-out infinite}
+.arrow.right:hover{animation:none}
+@keyframes flash{0%,14.3%,28.6%,100%{background:#fff;box-shadow:0 3px 12px rgb(0 0 0/.4),0 0 0 0 rgb(252 233 154/.75)}7.15%,21.45%{background:#fce99a;box-shadow:0 3px 12px rgb(0 0 0/.4),0 0 0 .55rem rgb(252 233 154/.28)}}
 
 .slide{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;border-radius:4px}
 .slide .pic{display:block;width:100%;aspect-ratio:16/9;border-radius:4px}
@@ -129,14 +139,14 @@ footer p{font-size:1.1875rem}
   .body{grid-template-columns:1fr;gap:1.5rem}.words{position:static;order:-1}
 }
 @media (max-width:560px){
-  .track{--edge:1.25rem}
+  .arrow{width:2.35rem;height:2.35rem;margin-top:-1.175rem}.arrow.left{left:-.7rem}.arrow.right{right:-.7rem}
   .highlights{padding-block:2.25rem .5rem}.highlights .grid{gap:1.25rem .85rem}.highlights p{font-size:.8125rem}
   .wrap{width:calc(100% - 2.5rem)}
   .intro{align-self:start}.blurb{margin-top:.75rem;line-height:1.5}.links{margin-top:1.1rem;gap:.6rem 1.1rem}.resume{padding:.6rem 1rem}
   .portrait .hint{left:.35rem;bottom:.35rem;font-size:.6875rem}
   .body{padding:1.1rem}dialog header{padding:1rem 1.1rem}.step{padding:0 1.1rem 1.1rem}
 }
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media (prefers-reduced-motion:reduce){.arrow.right:not(:disabled){animation:none}*{scroll-behavior:auto!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 </head>
 <body>
@@ -162,12 +172,20 @@ footer p{font-size:1.1875rem}
 
 <section class="projects dark" aria-labelledby="ph">
   <div class="wrap heading"><div><h2 id="ph">Projects</h2><p>Click one to see full project</p></div><ul class="legend" id="legend-projects"></ul></div>
-  <ul class="track" id="projects"></ul>
+  <div class="wrap rail">
+    <button class="arrow left" aria-label="Show earlier projects" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <ul class="track" id="projects"></ul>
+    <button class="arrow right" aria-label="Show more projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
 </section>
 
 <section class="projects dark" aria-labelledby="eh">
   <div class="wrap heading"><div><h2 id="eh">Experience</h2><p>Click one to see more</p></div><ul class="legend" id="legend-experience"></ul></div>
-  <ul class="track" id="experience"></ul>
+  <div class="wrap rail">
+    <button class="arrow left" aria-label="Show earlier experience" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <ul class="track" id="experience"></ul>
+    <button class="arrow right" aria-label="Show more experience"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
 </section>
 
 <section class="highlights" aria-labelledby="hh"><div class="wrap">
@@ -199,7 +217,7 @@ footer p{font-size:1.1875rem}
              { text: "Watch the demo", url: "https://youtube.com/..." },
              { text: "Read the report", url: "images/report.pdf" }
    To add a project, copy one { ... }, block, paste it, and change it.
-   The order here is the order in the grid.
+   Most important first: the order here is the order on the page.
    ===================================================================== */
 const CATEGORIES = {
   formula:     { name: "Formula Electric",         color: "#ef6b6b", section: "projects" },
@@ -265,6 +283,20 @@ const PROJECTS = [
     ]
   },
   {
+    photo: "row-blux",
+    category: "engineering",
+    crop: "center",
+    title: "Row-blux - Gamified exercise for muscular dystrophy",
+    org: "MedSprint competition",
+    role: "",
+    summary: "A gamified exercise for people with muscular dystrophy.",
+    did: [
+    ],
+    video: "",
+    links: [
+    ]
+  },
+  {
     photo: "P3",
     category: "engineering",
     crop: "center",
@@ -318,23 +350,6 @@ const PROJECTS = [
     ]
   },
   {
-    photo: "robotics-challenge",
-    category: "work",
-    crop: "center",
-    title: "High school robotics capstone",
-    org: "Jetson Infinity",
-    role: "AI and robotics facilitator, March to July 2025",
-    summary: "A two-week robotics challenge that takes high school students through the engineering design process.",
-    did: [
-      "Led students through the challenge and worked with teachers to keep classes engaged.",
-      "Operated and repaired the robotic arms.",
-      "Taught Python fundamentals and business models."
-    ],
-    video: "",
-    links: [
-    ]
-  },
-  {
     photo: "buildathon",
     category: "leadership",
     crop: "center",
@@ -346,6 +361,23 @@ const PROJECTS = [
       "Led the organizing as director, with a team of 10.",
       "Managed $7,000 in sponsor funds.",
       "Brought in 10 industry professionals and partners."
+    ],
+    video: "",
+    links: [
+    ]
+  },
+  {
+    photo: "robotics-challenge",
+    category: "work",
+    crop: "center",
+    title: "High school robotics capstone",
+    org: "Jetson Infinity",
+    role: "AI and robotics facilitator, March to July 2025",
+    summary: "A two-week robotics challenge that takes high school students through the engineering design process.",
+    did: [
+      "Led students through the challenge and worked with teachers to keep classes engaged.",
+      "Operated and repaired the robotic arms.",
+      "Taught Python fundamentals and business models."
     ],
     video: "",
     links: [
@@ -447,51 +479,25 @@ function makeCard(i) {
   return li;
 }
 
-/* Two carousels. Each list is repeated so it can go round forever without rewinding.
-   Pointing at a carousel pauses it. */
-const SECONDS_PER_PROJECT = 4.5;
-const carousels = {};
-function carousel(name, delay) {
-  const track = $("#" + name), mine = PROJECTS.map((p, i) => i).filter(i => sectionOf(PROJECTS[i]) === name), n = mine.length;
-  if (!n) return;
-  const addSet = real => mine.forEach(i => {
-    const li = makeCard(i), b = li.firstChild;
-    if (real) cards[i] = b; else { li.setAttribute("aria-hidden", "true"); b.tabIndex = -1; }
-    track.append(li);
-  });
-  addSet(false); addSet(true); addSet(false);
-  const slides = track.children;
-  const step = () => slides[1].getBoundingClientRect().left - slides[0].getBoundingClientRect().left;
-  const edge = () => parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
-  const fillTrack = () => { while (track.scrollWidth < step() * n * 2 + innerWidth * 2) addSet(false); };
-  const front = () => Math.round((track.scrollLeft + edge()) / step());
-  const go = (k, behavior) => track.scrollTo({ left: k * step() - edge(), behavior });
-  /* Slips back by exactly one full list when needed. The view is identical, so it can't be seen. */
-  function wrapAround() {
-    const set = step() * n, start = set - edge();
-    const by = track.scrollLeft >= start + set - 2 ? -1 : track.scrollLeft < start - 2 ? 1 : 0;
-    if (!by) return;
-    track.scrollLeft += by * set;
-  }
-  let holding = false, restUntil = 0, settle;
-  const rest = ms => { restUntil = Date.now() + ms; };
-  track.addEventListener("pointerover", e => { if (e.pointerType === "mouse" && e.target.closest(".slide")) holding = true; });
-  track.addEventListener("pointerleave", () => { holding = false; });
-  track.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) rest(8000); });
-  ["pointerdown", "touchmove", "wheel"].forEach(e => track.addEventListener(e, () => rest(4000), { passive: true }));
-  track.addEventListener("scroll", () => { clearTimeout(settle); settle = setTimeout(wrapAround, 160); }, { passive: true });
-  addEventListener("resize", () => { fillTrack(); if (!dlg.open) go(n, "instant"); });
-  fillTrack(); go(n, "instant");
-  const tick = () => {
-    if (holding || calm.matches || dlg.open || document.hidden || Date.now() < restUntil) return;
-    wrapAround();
-    go(front() + 1, "smooth");
+/* Two carousels, in the order of the list above. They only move with the arrows or a swipe.
+   The arrows hide when there is nothing more on that side. */
+function carousel(name) {
+  const track = $("#" + name), [left, right] = track.parentNode.querySelectorAll(".arrow");
+  PROJECTS.forEach((p, i) => { if (sectionOf(p) === name) { const li = makeCard(i); cards[i] = li.firstChild; track.append(li); } });
+  const update = () => {
+    const x = track.scrollLeft, end = track.scrollWidth - track.clientWidth;
+    left.disabled = x < 8; right.disabled = x > end - 8;
   };
-  setTimeout(() => setInterval(tick, SECONDS_PER_PROJECT * 1000), delay * 1000);
-  carousels[name] = { show: i => { go(n + mine.indexOf(i), "instant"); rest(3000); } };
+  const move = d => {
+    const step = track.children[0].offsetWidth + parseFloat(getComputedStyle(track).columnGap);
+    track.scrollBy({ left: d * step * Math.max(1, Math.floor(track.clientWidth / step)), behavior: calm.matches ? "auto" : "smooth" });
+  };
+  left.onclick = () => move(-1); right.onclick = () => move(1);
+  track.addEventListener("scroll", update, { passive: true }); addEventListener("resize", update);
+  update();
 }
-carousel("projects", 0);
-carousel("experience", SECONDS_PER_PROJECT / 2);
+carousel("projects");
+carousel("experience");
 
 /* Expanded project */
 let current = 0, origin = null;
@@ -520,7 +526,7 @@ function fill(i) {
   })();
   const words = el("div", "words"), ul = el("ul");
   p.did.forEach(d => ul.append(el("li", "", d)));
-  words.append(el("p", "summary", p.summary), el("h4", "", "What I did"), ul);
+  words.append(el("p", "summary", p.summary)); if (p.did.length) words.append(el("h4", "", "What I did"), ul);
   if (p.links?.length) {
     const row = el("div", "project-links");
     p.links.forEach(l => { const a = el("a", "", l.text); a.href = l.url; a.target = "_blank"; a.rel = "noopener"; row.append(a); });
@@ -544,7 +550,7 @@ function morph(from, to, change) {
 }
 function open(i, from) { origin = from || cards[i]; morph(origin, dlg, () => { fill(i); dlg.showModal(); dlg.scrollTop = 0; $("#dt").focus(); document.documentElement.style.overflow = "hidden"; }); }
 function shut() {
-  if (!origin) { origin = cards[current]; carousels[sectionOf(PROJECTS[current])].show(current); origin.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+  if (!origin) { origin = cards[current]; origin.scrollIntoView({ block: "nearest", inline: "nearest" }); }
   const c = origin;
   morph(dlg, c, () => { dlg.close(); dlg.querySelectorAll("video,iframe").forEach(v => v.remove()); document.documentElement.style.overflow = ""; c.focus({ preventScroll: true }); setHash(""); });
 }
