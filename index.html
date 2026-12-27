@@ -45,15 +45,14 @@ h1{font-size:clamp(1.75rem,5.4vw,4.25rem);line-height:.98;letter-spacing:-.035em
 /* ---------- Carousel ---------- */
 .projects{background:var(--ink);color:#fff;padding-block:3rem 4rem}
 h2{font-size:2rem;line-height:1.1;letter-spacing:-.02em;font-weight:750}
-.projects .wrap p{margin-top:.4rem;color:color-mix(in srgb,var(--ink) 18%,#fff)}
+.projects .wrap p{color:color-mix(in srgb,var(--ink) 18%,#fff)}
 .close,.step button{background:none;border:1.5px solid currentColor;border-radius:4px}
 .track{list-style:none;display:flex;margin-top:2rem;overflow-x:auto;scroll-snap-type:x proximity;
   --edge:max(1.5rem,(100vw - 1180px)/2);padding:.5rem 0;scroll-padding-inline:var(--edge);scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
-/* Every photo is --h tall, and each card is as wide as its own photo. */
-.track li{--h:clamp(200px,24vw,310px);flex:0 0 calc(clamp(210px,var(--h)*var(--shape,1.5),88vw) + 1.25rem);padding-right:1.25rem;scroll-snap-align:start}
+.track li{flex:0 0 calc(min(460px,84vw) + 1.25rem);padding-right:1.25rem;scroll-snap-align:start}
 .slide{display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:0;border-radius:4px;overflow:hidden;background:#fff;color:var(--ink);text-align:left}
-.slide .pic{width:100%;height:var(--h);flex:none}
+.slide .pic{width:100%;aspect-ratio:16/9;flex:none}
 .slide:hover .pic img,.slide:hover .pic svg{filter:saturate(1.25)}
 .label{display:block;background:var(--label);color:var(--on-label);padding:1rem 1.1rem 1.05rem;width:100%;flex:1}
 .label strong{display:block;font-size:1.25rem;line-height:1.15;letter-spacing:-.01em;font-weight:750;text-wrap:balance}
@@ -71,7 +70,10 @@ dialog header p{margin-top:.35rem}
 .step button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .body{display:grid;grid-template-columns:1.5fr 1fr;gap:2rem;padding:1.5rem;align-items:start}
 .words{position:sticky;top:10.5rem}
-.photos{display:grid;gap:1rem}
+.photos,.media{display:grid;gap:1rem}
+.media video,.media iframe{display:block;width:100%;border:0;border-radius:3px;background:#000}
+.media video{max-height:85vh}
+.media iframe{aspect-ratio:16/9}
 .photos img{display:block;width:auto;max-width:100%;height:auto;max-height:85vh;margin-inline:auto;border-radius:3px}
 .main{aspect-ratio:4/3;border-radius:3px}
 .summary{font-size:1.1875rem;line-height:1.5}
@@ -84,10 +86,17 @@ dialog header p{margin-top:.35rem}
 .step{display:flex;justify-content:space-between;gap:1rem;padding:0 1.5rem 1.5rem}
 .step button{padding:.6rem 1rem;font-weight:600}
 
+.heading{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1.25rem}
+.legend{list-style:none;margin:.75rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;font-size:.9375rem;line-height:1.3}
+.legend li,.highlights .grid p{display:flex;gap:.5rem}
+.legend li{align-items:center}
+.dot{flex:none;width:.7rem;height:.7rem;border-radius:50%;background:var(--dot)}
+.highlights .grid .dot{margin-top:.22rem}
+
 /* ---------- Other highlights ---------- */
 .highlights{padding-top:3rem}
 .highlights h2{font-size:1.5rem}
-.highlights ul{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.5rem}
+.highlights .grid{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.5rem}
 .highlights .pic{aspect-ratio:3/2;border-radius:4px}
 .highlights .hint{left:.4rem;bottom:.4rem;right:auto;max-width:calc(100% - .8rem);font-size:.6875rem;padding:.25rem .45rem}
 .highlights p{margin-top:.6rem;font-size:.875rem;line-height:1.35}
@@ -97,13 +106,13 @@ footer p{font-size:1.1875rem}
 
 @supports (view-transition-name:a){::view-transition-group(slide){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}}
 @media (max-width:900px){
-  .highlights ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .highlights .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .hero{grid-template-columns:clamp(104px,26vw,200px) 1fr;grid-template-areas:"photo text" "logos logos";gap:1rem clamp(1rem,3.5vw,2rem);padding-block:1.25rem 2.5rem}
   .logos{flex-direction:row;align-items:center;gap:2rem;margin-top:.75rem}.logo{flex:0 1 180px}
   .body{grid-template-columns:1fr;gap:1.5rem}.words{position:static;order:-1}
 }
 @media (max-width:560px){
-  .highlights{padding-top:2.25rem}.highlights ul{gap:1.25rem .85rem}.highlights p{font-size:.8125rem}
+  .highlights{padding-top:2.25rem}.highlights .grid{gap:1.25rem .85rem}.highlights p{font-size:.8125rem}
   .wrap{width:calc(100% - 2.5rem)}
   .intro{align-self:start}.blurb{margin-top:.75rem;line-height:1.5}.links{margin-top:1.1rem;gap:.6rem 1.1rem}.resume{padding:.6rem 1rem}
   .portrait .hint{left:.35rem;bottom:.35rem;font-size:.6875rem}
@@ -134,13 +143,13 @@ footer p{font-size:1.1875rem}
 </section>
 
 <section class="projects" aria-labelledby="ph">
-  <div class="wrap"><h2 id="ph">Projects</h2><p>Select one to see the full project.</p></div>
+  <div class="wrap"><div class="heading"><h2 id="ph">Projects</h2><p>Select one to see the full project.</p></div><ul class="legend" id="legend"></ul></div>
   <ul class="track" id="track"></ul>
 </section>
 
 <section class="highlights wrap" aria-labelledby="hh">
   <h2 id="hh">Other highlights</h2>
-  <ul id="highlights"></ul>
+  <ul class="grid" id="highlights"></ul>
 </section>
 </main>
 
@@ -155,8 +164,12 @@ footer p{font-size:1.1875rem}
            "marble-game" looks for marble-game-1, marble-game-2, and so on.
            Number 1 is the carousel cover. When the project opens, all of them
            appear in order, uncropped, in one scrolling column.
-   color : this project's colour. Use any hex code, e.g. "#a8dcc5".
-           The text on it turns light or dark by itself so it stays readable.
+   category : "formula", "engineering", "work", "leadership" or "activities".
+           Sets the colour. Change names and colours in CATEGORIES just below.
+   crop  : the part of photo 1 to keep in view on the carousel card:
+           "center", "top", "bottom", "left" or "right". Cards are 16:9.
+   video : plays after the photos when the project opens. Leave it "" for none.
+           Use a YouTube link, or a file you uploaded: "images/marble-game.mp4"
    links : buttons at the end of the project. Leave it empty for none.
            Add one line per link between the [ and ], like this:
              { text: "Watch the demo", url: "https://youtube.com/..." },
@@ -164,10 +177,19 @@ footer p{font-size:1.1875rem}
    To add a project, copy one { ... }, block, paste it, and change it.
    The order here is the order in the carousel.
    ===================================================================== */
+const CATEGORIES = {
+  formula:     { name: "Formula Electric",         color: "#ef6b6b" },
+  engineering: { name: "Projects/competitions", color: "#f9b5d6" },
+  work:        { name: "Research/work",        color: "#fce99a" },
+  leadership:  { name: "Leadership",               color: "#b7a4f3" },
+  activities:  { name: "Activities",               color: "#8cc8f5" }
+};
+
 const PROJECTS = [
   {
     photo: "marble-game",
-    color: "#f7afc5",
+    category: "engineering",
+    crop: "center",
     title: "MDL 1st Place - Marble balancing desk toy",
     org: "McMaster Designathon",
     role: "First place, team of four",
@@ -180,13 +202,15 @@ const PROJECTS = [
       "Used a two-axis linkage, with one knob per axis, so the marble can roll in any direction.",
       "Supported each knob on a bearing and made it large and ridged, so it turns smoothly and is easy to hold."
     ],
+    video: "",
     links: [
       { text: "View on Devpost", url: "https://devpost.com/software/b-balanced" }
     ]
   },
   {
     photo: "anti-torsion-bars",
-    color: "#f7afc5",
+    category: "formula",
+    crop: "center",
     title: "Front and rear anti-torsion bars",
     org: "McMaster Formula Electric",
     role: "Chassis and suspension design member, in progress",
@@ -195,12 +219,14 @@ const PROJECTS = [
       "Designing and manufacturing both the front and rear bars.",
       "Running the vehicle dynamics calculations behind the design."
     ],
+    video: "",
     links: [
     ]
   },
   {
     photo: "artificial-placenta",
-    color: "#c9c0f3",
+    category: "work",
+    crop: "center",
     title: "Neonatal artificial placenta research",
     org: "Dr. Ravi's lab",
     role: "Undergraduate researcher",
@@ -209,12 +235,14 @@ const PROJECTS = [
       "Working with a mechanical engineering PhD candidate on a hybrid manufacturing process for the platform.",
       "Making it with co-axial pneumatic polymer printing."
     ],
+    video: "",
     links: [
     ]
   },
   {
     photo: "roll-hoop",
-    color: "#f7afc5",
+    category: "formula",
+    crop: "center",
     title: "Pushbar and roll hoop mounting",
     org: "McMaster Formula Electric",
     role: "Chassis and suspension design member",
@@ -224,12 +252,14 @@ const PROJECTS = [
       "Produced new designs to reduce the roll hoop height.",
       "Ran FEA on composite balsa wood hard-points to validate the roll hoop mounting design."
     ],
+    video: "",
     links: [
     ]
   },
   {
     photo: "sarcoma-pipeline",
-    color: "#c9c0f3",
+    category: "work",
+    crop: "center",
     title: "Sarcoma biomarker pipeline",
     org: "Qalam Health Solutions",
     role: "ML intern, June 2026 to present",
@@ -239,12 +269,14 @@ const PROJECTS = [
       "Improving the design of the intraoperative probe.",
       "Supporting the literature review as a research assistant."
     ],
+    video: "",
     links: [
     ]
   },
   {
     photo: "buildathon",
-    color: "#f5d978",
+    category: "leadership",
+    crop: "center",
     title: "Quebec's first biotech Buildathon",
     org: "Nova Biotechnology McGill",
     role: "Buildathon director, February to September 2026",
@@ -254,12 +286,14 @@ const PROJECTS = [
       "Managed $7,000 in sponsor funds.",
       "Brought in 10 industry professionals and partners."
     ],
+    video: "",
     links: [
     ]
   },
   {
     photo: "P3",
-    color: "#c9c0f3",
+    category: "engineering",
+    crop: "center",
     title: "Accessible scooper for client",
     org: "McMaster Course Project",
     role: "1P13 team project, subject matter expert",
@@ -272,12 +306,14 @@ const PROJECTS = [
       "Redesigned the connectors to attach outside the rods after thinner versions broke.",
       "Result: 156 g, 30 cm long when folded, about 1 m of reach, and extends in about a second."
     ],
+    video: "",
     links: [
     ]
   },
   {
     photo: "robotics-challenge",
-    color: "#f5d978",
+    category: "work",
+    crop: "center",
     title: "High school robotics capstone",
     org: "Jetson Infinity",
     role: "AI and robotics facilitator, March to July 2025",
@@ -287,6 +323,7 @@ const PROJECTS = [
       "Operated and repaired the robotic arms.",
       "Taught Python fundamentals and business models."
     ],
+    video: "",
     links: [
     ]
   }
@@ -295,16 +332,17 @@ const PROJECTS = [
 /* =====================================================================
    OTHER HIGHLIGHTS: the small pictures near the bottom.
    photo   : "squash" looks for a picture named squash in the images folder.
+   category: sets the dot colour, same choices as projects.
    caption : the line underneath.
    crop    : the part to keep in view: "center", "top", "bottom", "left" or "right".
    ===================================================================== */
 const HIGHLIGHTS = [
-  { photo: "squash", caption: "McMaster squash team, Jesters competition", crop: "center" },
-  { photo: "debate", caption: "Second place, McMaster Engineering Competition debate", crop: "center" },
-  { photo: "scuba",  caption: "Open Water scuba diving licence", crop: "center" },
-  { photo: "egyptian-association", caption: "Founder and president, Egyptian Association at McGill", crop: "center" },
-  { photo: "piano",  caption: "ABRSM Grade 7 piano", crop: "center" },
-  { photo: "kidney", caption: "AI kidney stone research volunteer, University of Louisville", crop: "center" }
+  { photo: "squash", category: "activities", caption: "McMaster squash team, Jesters competition", crop: "center" },
+  { photo: "debate", category: "engineering", caption: "Second place, McMaster Engineering Competition debate", crop: "center" },
+  { photo: "scuba",  category: "activities", caption: "Open Water scuba diving licence", crop: "center" },
+  { photo: "egyptian-association", category: "leadership", caption: "Founder and president, Egyptian Association at McGill", crop: "center" },
+  { photo: "piano",  category: "activities", caption: "ABRSM Grade 7 piano", crop: "center" },
+  { photo: "kidney", category: "work", caption: "AI kidney stone research volunteer, University of Louisville", crop: "center" }
 ];
 /* ================= End of the part you need to edit ================= */
 
@@ -345,11 +383,22 @@ document.querySelectorAll("[data-logo]").forEach(async box => {
   if (u) { box.classList.remove("empty"); showPhoto(box, u, box.dataset.alt); }
 });
 
+const colorOf = item => (CATEGORIES[item.category] || CATEGORIES.activities).color;
+const dot = color => { const d = el("span", "dot"); d.style.setProperty("--dot", color); return d; };
+/* The legend lists only the categories used by your projects. */
+function legend(box, items) {
+  Object.entries(CATEGORIES).forEach(([key, c]) => {
+    if (!items.some(i => i.category === key)) return;
+    const li = el("li"); li.append(dot(c.color), el("span", "", c.name)); box.append(li);
+  });
+}
+legend($("#legend"), PROJECTS);
 HIGHLIGHTS.forEach(h => {
   const li = el("li"), pic = el("div", "pic");
   standIn(pic, h.photo);
   find(h.photo).then(u => { if (u) { showPhoto(pic, u, ""); pic.firstChild.style.objectPosition = h.crop || "center"; } });
-  li.append(pic, el("p", "", h.caption)); $("#highlights").append(li);
+  const cap = el("p"); cap.append(dot(colorOf(h)), el("span", "", h.caption)); pic.style.setProperty("--label", colorOf(h));
+  li.append(pic, cap); $("#highlights").append(li);
 });
 
 /* Carousel. The list is repeated so it can go round forever without rewinding. */
@@ -357,8 +406,9 @@ const SECONDS_PER_PROJECT = 2.15;
 const track = $("#track"), dlg = $("#dlg"), N = PROJECTS.length, cards = [];
 const calm = matchMedia("(prefers-reduced-motion:reduce)");
 function paint(box, p) {
-  const [r, g, b] = [1, 3, 5].map(k => { const v = parseInt(p.color.slice(k, k + 2), 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
-  box.style.setProperty("--label", p.color);
+  const color = colorOf(p);
+  const [r, g, b] = [1, 3, 5].map(k => { const v = parseInt(color.slice(k, k + 2), 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
+  box.style.setProperty("--label", color);
   box.style.setProperty("--on-label", .2126 * r + .7152 * g + .0722 * b > .24 ? "var(--ink)" : "#ffffff");
 }
 function addSet(real) {
@@ -369,7 +419,7 @@ function addSet(real) {
     find(`${p.photo}-1`).then(u => {
       if (!u) return;
       showPhoto(pic, u, "");
-      if (real) pic.firstChild.decode().catch(() => {}).then(() => reshape(i, pic.firstChild));
+      pic.firstChild.style.objectPosition = p.crop || "center";
     });
     b.append(label, pic); b.setAttribute("aria-haspopup", "dialog");
     b.onclick = () => open(i, b);
@@ -394,14 +444,6 @@ function nearest() {
   for (let n = 1; n < track.children.length; n++) if (Math.abs(leftOf(n) - x) < Math.abs(leftOf(best) - x)) best = n;
   return best;
 }
-/* Once a photo loads, gives every copy of its card the photo's own shape. */
-const shapes = [];
-function reshape(i, photo) {
-  const here = nearest();
-  shapes[i] = photo.naturalWidth / photo.naturalHeight || 1.5;
-  applyShapes(); fillTrack(); applyShapes(); toCard(here, "instant");
-}
-function applyShapes() { [...track.children].forEach((li, n) => { if (shapes[n % N]) li.style.setProperty("--shape", shapes[n % N]); }); }
 fillTrack();
 toCard(N, "instant");
 let restUntil = 0, settle;
@@ -409,7 +451,7 @@ const rest = ms => { restUntil = Date.now() + ms; };
 ["pointerdown", "touchmove", "wheel"].forEach(e => track.addEventListener(e, () => rest(2500), { passive: true }));
 track.addEventListener("focusin", () => { if (track.querySelector(":focus-visible")) rest(8000); });
 track.addEventListener("scroll", () => { clearTimeout(settle); settle = setTimeout(wrapAround, 160); }, { passive: true });
-addEventListener("resize", () => { fillTrack(); applyShapes(); if (!dlg.open) toCard(N, "instant"); });
+addEventListener("resize", () => { fillTrack(); if (!dlg.open) toCard(N, "instant"); });
 /* Moves along by itself, waiting while someone points at or touches a project. */
 setInterval(() => {
   if (calm.matches || dlg.open || document.hidden || Date.now() < restUntil) return;
@@ -420,6 +462,14 @@ setInterval(() => {
 
 /* Expanded project */
 let current = 0, origin = null;
+function makeVideo(src, title) {
+  const yt = src.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/);
+  const v = el(yt ? "iframe" : "video");
+  if (yt) { v.src = `https://www.youtube-nocookie.com/embed/${yt[1]}`; v.allowFullscreen = true; v.referrerPolicy = "strict-origin-when-cross-origin"; }
+  else { v.src = src; v.controls = true; v.playsInline = true; v.preload = "metadata"; }
+  v.title = `Video: ${title}`;
+  return v;
+}
 function fill(i) {
   current = i; const p = PROJECTS[i]; paint(dlg, p);
   const head = el("header"), names = el("div"), h = el("h3", "", p.title), close = el("button", "close", "Close");
@@ -443,7 +493,9 @@ function fill(i) {
     p.links.forEach(l => { const a = el("a", "", l.text); a.href = l.url; a.target = "_blank"; a.rel = "noopener"; row.append(a); });
     words.append(row);
   }
-  const body = el("div", "body"); body.append(photos, words);
+  const body = el("div", "body"); const media = el("div", "media"); media.append(photos);
+  if (p.video) media.append(makeVideo(p.video, p.title));
+  body.append(media, words);
   const step = el("div", "step");
   [["Previous project", -1], ["Next project", 1]].forEach(([t, d]) => { const b = el("button", "", t); b.onclick = () => { fill((current + d + N) % N); origin = null; dlg.scrollTop = 0; $("#dt").focus(); }; step.append(b); });
   dlg.replaceChildren(head, body, step);
@@ -461,7 +513,7 @@ function open(i, from) { origin = from || cards[i]; morph(origin, dlg, () => { f
 function shut() {
   if (!origin) { origin = cards[current]; toCard(N + current, "instant"); }
   const c = origin;
-  morph(dlg, c, () => { dlg.close(); document.documentElement.style.overflow = ""; c.focus({ preventScroll: true }); setHash(""); });
+  morph(dlg, c, () => { dlg.close(); dlg.querySelectorAll("video,iframe").forEach(v => v.remove()); document.documentElement.style.overflow = ""; c.focus({ preventScroll: true }); setHash(""); });
   rest(1500);
 }
 dlg.addEventListener("cancel", e => { e.preventDefault(); shut(); });
