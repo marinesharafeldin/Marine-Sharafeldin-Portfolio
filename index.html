@@ -67,7 +67,7 @@ h2{font-size:2rem;line-height:1.1;letter-spacing:-.02em;font-weight:750}
 .arrow.left{left:-1.1rem}.arrow.right{right:-1.1rem}
 .arrow:disabled{opacity:0;visibility:hidden}
 .arrow:hover{background:#fce99a}
-/* The right arrow pulses twice, rests 5 seconds, and repeats while there is more to see. */
+/* The right arrow pulses twice, rests 4 seconds, and repeats while there is more to see. */
 .arrow.right:not(:disabled){animation:flash 6s ease-in-out infinite}
 .arrow.right:hover{animation:none}
 @keyframes flash{0%,16.7%,33.3%,100%{background:#fff;box-shadow:0 3px 12px rgb(0 0 0/.4),0 0 0 0 rgb(252 233 154/.75)}8.3%,25%{background:#fce99a;box-shadow:0 3px 12px rgb(0 0 0/.4),0 0 0 .55rem rgb(252 233 154/.28)}}
@@ -382,6 +382,20 @@ const PROJECTS = [
     video: "",
     links: [
     ]
+  },
+  {
+    photo: "gulf",
+    category: "work",
+    crop: "center",
+    title: "Medical device sales trainee",
+    org: "Gulf Medical",
+    role: "",
+    summary: "",
+    did: [
+    ],
+    video: "",
+    links: [
+    ]
   }
 ];
 
@@ -414,6 +428,8 @@ const find = name => found[name] ??= (async () => {
   }
   return null;
 })();
+/* Photo 1 can be called NAME-1 or just NAME. */
+const findPhoto = async (name, n) => await find(`${name}-${n}`) || (n === 1 ? find(name) : null);
 /* Stained-tissue pattern shown wherever a photo hasn't been added yet. */
 function tissue(seedText) {
   let s = [...seedText].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
@@ -472,7 +488,7 @@ function makeCard(i) {
   text.append(el("strong", "", p.title), el("span", "org", p.org));
   label.append(dot(colorOf(p)), text);
   paint(b, p); standIn(pic, `${p.photo}-1`);
-  find(`${p.photo}-1`).then(u => { if (u) { showPhoto(pic, u, ""); pic.firstChild.style.objectPosition = p.crop || "center"; } });
+  findPhoto(p.photo, 1).then(u => { if (u) { showPhoto(pic, u, ""); pic.firstChild.style.objectPosition = p.crop || "center"; } });
   b.append(pic, label); b.setAttribute("aria-haspopup", "dialog");
   b.onclick = () => open(i, b);
   li.append(b);
@@ -518,7 +534,7 @@ function fill(i) {
   standIn(empty, `${p.photo}-1`); photos.append(empty);
   (async () => {
     for (let n = 1; n <= 100; n++) {
-      const u = await find(`${p.photo}-${n}`);
+      const u = await findPhoto(p.photo, n);
       if (!u || !photos.isConnected && n > 1) return;
       const im = el("img"); im.src = u; im.alt = `${p.title}, photo ${n}`;
       if (n === 1) photos.replaceChildren(im); else photos.append(im);
@@ -526,7 +542,7 @@ function fill(i) {
   })();
   const words = el("div", "words"), ul = el("ul");
   p.did.forEach(d => ul.append(el("li", "", d)));
-  words.append(el("p", "summary", p.summary)); if (p.did.length) words.append(el("h4", "", "What I did"), ul);
+  if (p.summary) words.append(el("p", "summary", p.summary)); if (p.did.length) words.append(el("h4", "", "What I did"), ul);
   if (p.links?.length) {
     const row = el("div", "project-links");
     p.links.forEach(l => { const a = el("a", "", l.text); a.href = l.url; a.target = "_blank"; a.rel = "noopener"; row.append(a); });
