@@ -51,12 +51,19 @@ h1{font-size:clamp(1.75rem,5.4vw,4.25rem);line-height:.98;letter-spacing:-.035em
 .pic .hint{position:absolute;left:.75rem;bottom:.75rem;background:#fff;color:var(--ink);font-size:.8125rem;line-height:1.3;padding:.35rem .6rem;border-radius:3px}
 
 /* ---------- Carousel ---------- */
-.projects{padding-block:1.5rem 3.5rem}
+.projects{padding-block:1.5rem .5rem;position:relative}
+.projects + .projects{padding-block:.5rem 2.75rem}
 .projects.dark{background:var(--band);color:#ffffff}
 h2{font-size:2rem;line-height:1.1;letter-spacing:-.02em;font-weight:750}
 .projects .wrap p{margin-top:.4rem;opacity:.8}
 .close,.step button{background:none;border:1.5px solid currentColor;border-radius:4px}
-.track{list-style:none;margin:1.35rem auto 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.75rem 1.5rem}
+/* The extra space above and below leaves room for a project to pop up. */
+.track{list-style:none;display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain;
+  --edge:max(1.5rem,(100vw - 1180px)/2);scroll-padding-inline:var(--edge);margin:-.15rem 0 -6.5rem;padding:1.5rem 0 8.5rem;position:relative}
+.track::-webkit-scrollbar{display:none}
+.track:hover{z-index:2}
+.track li{flex:0 0 calc(min(330px,70vw) + 1.5rem);padding-right:1.5rem;scroll-snap-align:start}
+.track.still *{transition:none!important}
 .slide{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;border-radius:4px}
 .slide .pic{display:block;width:100%;aspect-ratio:16/9;border-radius:4px}
 .label{display:flex;gap:.6rem;margin-top:.85rem}
@@ -127,14 +134,13 @@ footer p{font-size:1.1875rem}
 
 @supports (view-transition-name:a){::view-transition-group(slide){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}}
 @media (max-width:900px){
-  .track{grid-template-columns:repeat(2,minmax(0,1fr))}
   .highlights .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .hero{grid-template-columns:clamp(104px,26vw,200px) 1fr;grid-template-areas:"photo text" "logos logos";gap:1rem clamp(1rem,3.5vw,2rem);padding-block:1.25rem 2.5rem}
   .logos{flex-direction:row;align-items:center;gap:2rem;margin-top:.75rem}.logo{flex:0 1 180px}
   .body{grid-template-columns:1fr;gap:1.5rem}.words{position:static;order:-1}
 }
 @media (max-width:560px){
-  .track{gap:1.5rem 1rem}.label strong{font-size:1rem}.label .org{font-size:.8125rem}.slide.on{transform:scale(1.03)}.slide::before{inset:-.45rem}
+  .track{--edge:1.25rem}.slide.on{transform:scale(1.04)}
   .highlights{padding-block:2.25rem .5rem}.highlights .grid{gap:1.25rem .85rem}.highlights p{font-size:.8125rem}
   .wrap{width:calc(100% - 2.5rem)}
   .intro{align-self:start}.blurb{margin-top:.75rem;line-height:1.5}.links{margin-top:1.1rem;gap:.6rem 1.1rem}.resume{padding:.6rem 1rem}
@@ -166,8 +172,13 @@ footer p{font-size:1.1875rem}
 </section>
 
 <section class="projects dark" aria-labelledby="ph">
-  <div class="wrap heading"><div><h2 id="ph">Projects and experience</h2><p>Click one to see full project</p></div><ul class="legend" id="legend"></ul></div>
-  <ul class="track wrap" id="projects"></ul>
+  <div class="wrap heading"><div><h2 id="ph">Projects</h2><p>Click one to see full project</p></div><ul class="legend" id="legend-projects"></ul></div>
+  <ul class="track" id="projects"></ul>
+</section>
+
+<section class="projects dark" aria-labelledby="eh">
+  <div class="wrap heading"><div><h2 id="eh">Experience</h2><p>Click one to see more</p></div><ul class="legend" id="legend-experience"></ul></div>
+  <ul class="track" id="experience"></ul>
 </section>
 
 <section class="highlights" aria-labelledby="hh"><div class="wrap">
@@ -188,7 +199,8 @@ footer p{font-size:1.1875rem}
            Number 1 is the cover. When the project opens, all of them
            appear in order, uncropped, in one scrolling column.
    category : "formula", "engineering", "work", "leadership" or "activities".
-           Sets the colour. Change names and colours in CATEGORIES just below.
+           Sets the colour and the carousel: formula and engineering go under Projects,
+           work and leadership go under Experience. Change names and colours in CATEGORIES just below.
    crop  : the part of photo 1 to keep in view on the project card:
            "center", "top", "bottom", "left" or "right". Cards are 16:9.
    video : plays after the photos when the project opens. Leave it "" for none.
@@ -201,10 +213,10 @@ footer p{font-size:1.1875rem}
    The order here is the order in the grid.
    ===================================================================== */
 const CATEGORIES = {
-  formula:     { name: "Formula Electric",         color: "#ef6b6b" },
-  engineering: { name: "Projects/competitions", color: "#f9b5d6" },
-  work:        { name: "Research/work",        color: "#fce99a" },
-  leadership:  { name: "Leadership",               color: "#b7a4f3" },
+  formula:     { name: "Formula Electric",         color: "#ef6b6b", section: "projects" },
+  engineering: { name: "Projects/competitions", color: "#f9b5d6", section: "projects" },
+  work:        { name: "Research/work",        color: "#fce99a", section: "experience" },
+  leadership:  { name: "Leadership",               color: "#b7a4f3", section: "experience" },
   activities:  { name: "Activities",               color: "#8cc8f5" }
 };
 
@@ -220,6 +232,64 @@ const PROJECTS = [
     did: [
       "Designing and manufacturing both the front and rear bars.",
       "Running the vehicle dynamics calculations behind the design."
+    ],
+    video: "",
+    links: [
+    ]
+  },
+  {
+    photo: "roll-hoop",
+    category: "formula",
+    crop: "center",
+    title: "Pushbar and roll hoop mounting",
+    org: "McMaster Formula Electric",
+    role: "Chassis and suspension design member",
+    summary: "A more ergonomic pushbar for the car, and a check that the roll hoop mounts would hold.",
+    did: [
+      "Helped redesign the pushbar around ergonomic concerns.",
+      "Produced new designs to reduce the roll hoop height.",
+      "Ran FEA on composite balsa wood hard-points to validate the roll hoop mounting design."
+    ],
+    video: "",
+    links: [
+    ]
+  },
+  {
+    photo: "marble-game",
+    category: "engineering",
+    crop: "center",
+    title: "MDL 1st Place - Marble balancing desk toy",
+    org: "McMaster Designathon",
+    role: "First place, team of four",
+    summary: "B-Balanced is a tilting marble maze for a quick, focused break at the office. Geared knobs make it precise to control without needing fine dexterity, so a wide range of ages can play.",
+    did: [
+      "Had 24 hours to design and prototype a tabletop game that helps with office burnout.",
+      "Designed it to get workers up from their desks and to build focus and hand-eye coordination. It's repeatable, and challenging without being addictive.",
+      "Made the maze tops swappable with magnets, so workers can trade them with each other, which adds a social element.",
+      "Built a 4:1 planetary gear set into each knob: four turns of the knob make one turn at the board, so big hand movements become small, controlled tilts.",
+      "Used a two-axis linkage, with one knob per axis, so the marble can roll in any direction.",
+      "Supported each knob on a bearing and made it large and ridged, so it turns smoothly and is easy to hold."
+    ],
+    video: "",
+    links: [
+      { text: "View on Devpost", url: "https://devpost.com/software/b-balanced" }
+    ]
+  },
+  {
+    photo: "P3",
+    category: "engineering",
+    crop: "center",
+    title: "Accessible scooper for client",
+    org: "McMaster Course Project",
+    role: "1P13 team project, subject matter expert",
+    summary: "A dog waste scooper for a wheelchair user with limited grip and wrist movement. A light sideways pull on a string cinches the bag closed, with no twisting or gripping.",
+    did: [
+      "Came up with the final concept and built the first prototype from cardboard, yarn and pins.",
+      "Modelled the ring and connectors in Autodesk Inventor, then assembled the final product.",
+      "Made it compact with a folding, tension-string design inspired by a white cane.",
+      "Kept it hygienic: the bag cinches shut on its own, so the client never has to tie it.",
+      "Redesigned the connectors to attach outside the rods after thinner versions broke.",
+      "Result: 156 g, 30 cm long when folded, about 1 m of reach, and extends in about a second."
     ],
     video: "",
     links: [
@@ -276,27 +346,6 @@ const PROJECTS = [
     ]
   },
   {
-    photo: "marble-game",
-    category: "engineering",
-    crop: "center",
-    title: "MDL 1st Place - Marble balancing desk toy",
-    org: "McMaster Designathon",
-    role: "First place, team of four",
-    summary: "B-Balanced is a tilting marble maze for a quick, focused break at the office. Geared knobs make it precise to control without needing fine dexterity, so a wide range of ages can play.",
-    did: [
-      "Had 24 hours to design and prototype a tabletop game that helps with office burnout.",
-      "Designed it to get workers up from their desks and to build focus and hand-eye coordination. It's repeatable, and challenging without being addictive.",
-      "Made the maze tops swappable with magnets, so workers can trade them with each other, which adds a social element.",
-      "Built a 4:1 planetary gear set into each knob: four turns of the knob make one turn at the board, so big hand movements become small, controlled tilts.",
-      "Used a two-axis linkage, with one knob per axis, so the marble can roll in any direction.",
-      "Supported each knob on a bearing and made it large and ridged, so it turns smoothly and is easy to hold."
-    ],
-    video: "",
-    links: [
-      { text: "View on Devpost", url: "https://devpost.com/software/b-balanced" }
-    ]
-  },
-  {
     photo: "buildathon",
     category: "leadership",
     crop: "center",
@@ -308,43 +357,6 @@ const PROJECTS = [
       "Led the organizing as director, with a team of 10.",
       "Managed $7,000 in sponsor funds.",
       "Brought in 10 industry professionals and partners."
-    ],
-    video: "",
-    links: [
-    ]
-  },
-  {
-    photo: "roll-hoop",
-    category: "formula",
-    crop: "center",
-    title: "Pushbar and roll hoop mounting",
-    org: "McMaster Formula Electric",
-    role: "Chassis and suspension design member",
-    summary: "A more ergonomic pushbar for the car, and a check that the roll hoop mounts would hold.",
-    did: [
-      "Helped redesign the pushbar around ergonomic concerns.",
-      "Produced new designs to reduce the roll hoop height.",
-      "Ran FEA on composite balsa wood hard-points to validate the roll hoop mounting design."
-    ],
-    video: "",
-    links: [
-    ]
-  },
-  {
-    photo: "P3",
-    category: "engineering",
-    crop: "center",
-    title: "Accessible scooper for client",
-    org: "McMaster Course Project",
-    role: "1P13 team project, subject matter expert",
-    summary: "A dog waste scooper for a wheelchair user with limited grip and wrist movement. A light sideways pull on a string cinches the bag closed, with no twisting or gripping.",
-    did: [
-      "Came up with the final concept and built the first prototype from cardboard, yarn and pins.",
-      "Modelled the ring and connectors in Autodesk Inventor, then assembled the final product.",
-      "Made it compact with a folding, tension-string design inspired by a white cane.",
-      "Kept it hygienic: the bag cinches shut on its own, so the client never has to tie it.",
-      "Redesigned the connectors to attach outside the rods after thinner versions broke.",
-      "Result: 156 g, 30 cm long when folded, about 1 m of reach, and extends in about a second."
     ],
     video: "",
     links: [
@@ -415,7 +427,8 @@ function legend(box, items) {
     const li = el("li"); li.append(dot(c.color), el("span", "", c.name)); box.append(li);
   });
 }
-legend($("#legend"), PROJECTS);
+const sectionOf = p => CATEGORIES[p.category].section;
+["projects", "experience"].forEach(name => legend($("#legend-" + name), PROJECTS.filter(p => sectionOf(p) === name)));
 HIGHLIGHTS.forEach(h => {
   const li = el("li"), pic = el("div", "pic");
   standIn(pic, h.photo);
@@ -433,35 +446,73 @@ function paint(box, p) {
   box.style.setProperty("--label", color);
   box.style.setProperty("--on-label", .2126 * r + .7152 * g + .0722 * b > .24 ? "var(--ink)" : "#ffffff");
 }
-function addSet(real) {
-  PROJECTS.forEach((p, i) => {
-    const b = el("button", "slide"), label = el("span", "label"), pic = el("span", "pic"), li = el("li");
-    const text = el("span"); text.append(el("strong", "", p.title), el("span", "org", p.org));
-    label.append(dot(colorOf(p)), text);
-    paint(b, p); standIn(pic, `${p.photo}-1`);
-    find(`${p.photo}-1`).then(u => {
-      if (!u) return;
-      showPhoto(pic, u, "");
-      pic.firstChild.style.objectPosition = p.crop || "center";
-    });
-    b.append(pic, label); b.append(el("span", "about", p.summary)); b.setAttribute("aria-haspopup", "dialog");
-    b.onclick = () => open(i, b);
-    if (real) cards.push(b); else { li.setAttribute("aria-hidden", "true"); b.tabIndex = -1; }
-    li.append(b); $("#projects").append(li);
-  });
+function makeCard(i) {
+  const p = PROJECTS[i], li = el("li"), b = el("button", "slide"), label = el("span", "label"), pic = el("span", "pic"), text = el("span");
+  text.append(el("strong", "", p.title), el("span", "org", p.org));
+  label.append(dot(colorOf(p)), text);
+  paint(b, p); standIn(pic, `${p.photo}-1`);
+  find(`${p.photo}-1`).then(u => { if (u) { showPhoto(pic, u, ""); pic.firstChild.style.objectPosition = p.crop || "center"; } });
+  b.append(pic, label, el("span", "about", p.summary)); b.setAttribute("aria-haspopup", "dialog");
+  b.onclick = () => open(i, b);
+  li.append(b);
+  return li;
 }
-addSet(true);
-/* Each project pops up in turn. Pointing at one takes over, and an open project pauses it. */
+
+/* Two carousels. Each list is repeated so it can go round forever without rewinding.
+   The project at the front pops up. Pointing at any project pops that one instead, and pauses. */
 const SECONDS_PER_PROJECT = 4.5;
-let popped = -1, holding = false;
-const pop = i => { popped = i; cards.forEach((c, n) => c.classList.toggle("on", n === i)); };
-cards.forEach((c, i) => {
-  c.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { holding = true; pop(i); } });
-  c.addEventListener("pointerleave", () => { holding = false; });
-  c.addEventListener("focus", () => { if (c.matches(":focus-visible")) { holding = true; pop(i); } });
-  c.addEventListener("blur", () => { holding = false; });
-});
-setInterval(() => { if (!holding && !calm.matches && !dlg.open && !document.hidden) pop((popped + 1) % N); }, SECONDS_PER_PROJECT * 1000);
+const carousels = {};
+function carousel(name, delay) {
+  const track = $("#" + name), mine = PROJECTS.map((p, i) => i).filter(i => sectionOf(PROJECTS[i]) === name), n = mine.length;
+  if (!n) return;
+  const addSet = real => mine.forEach(i => {
+    const li = makeCard(i), b = li.firstChild;
+    if (real) cards[i] = b; else { li.setAttribute("aria-hidden", "true"); b.tabIndex = -1; }
+    track.append(li);
+  });
+  addSet(false); addSet(true); addSet(false);
+  const slides = track.children;
+  const step = () => slides[1].getBoundingClientRect().left - slides[0].getBoundingClientRect().left;
+  const edge = () => parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+  const fillTrack = () => { while (track.scrollWidth < step() * n * 2 + innerWidth * 2) addSet(false); };
+  const front = () => Math.round((track.scrollLeft + edge()) / step());
+  const go = (k, behavior) => track.scrollTo({ left: k * step() - edge(), behavior });
+  const pop = k => [...slides].forEach((li, j) => li.firstChild.classList.toggle("on", j === k));
+  const popped = () => [...slides].findIndex(li => li.firstChild.classList.contains("on"));
+  /* Slips back by exactly one full list when needed. The view is identical, so it can't be seen. */
+  function wrapAround() {
+    const set = step() * n, start = set - edge();
+    const by = track.scrollLeft >= start + set - 2 ? -1 : track.scrollLeft < start - 2 ? 1 : 0;
+    if (!by) return;
+    const k = popped();
+    track.classList.add("still");
+    track.scrollLeft += by * set;
+    if (k >= 0) pop(k + by * n);
+    track.offsetWidth; track.classList.remove("still");
+  }
+  let holding = false, restUntil = 0, settle;
+  const rest = ms => { restUntil = Date.now() + ms; };
+  track.addEventListener("pointerover", e => {
+    const li = e.target.closest("li"), b = e.target.closest(".slide");
+    if (e.pointerType === "mouse" && b) { holding = true; pop([...slides].indexOf(li)); }
+  });
+  track.addEventListener("pointerleave", () => { holding = false; });
+  track.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) { rest(8000); pop([...slides].indexOf(e.target.closest("li"))); } });
+  ["pointerdown", "touchmove", "wheel"].forEach(e => track.addEventListener(e, () => rest(4000), { passive: true }));
+  track.addEventListener("scroll", () => { clearTimeout(settle); settle = setTimeout(wrapAround, 160); }, { passive: true });
+  addEventListener("resize", () => { fillTrack(); if (!dlg.open) go(n, "instant"); });
+  fillTrack(); go(n, "instant");
+  if (!calm.matches) pop(n);
+  const tick = () => {
+    if (holding || calm.matches || dlg.open || document.hidden || Date.now() < restUntil) return;
+    wrapAround();
+    const k = front() + 1; go(k, "smooth"); pop(k);
+  };
+  setTimeout(() => setInterval(tick, SECONDS_PER_PROJECT * 1000), delay * 1000);
+  carousels[name] = { show: i => { go(n + mine.indexOf(i), "instant"); if (!calm.matches) pop(n + mine.indexOf(i)); rest(3000); } };
+}
+carousel("projects", 0);
+carousel("experience", SECONDS_PER_PROJECT / 2);
 
 /* Expanded project */
 let current = 0, origin = null;
@@ -514,7 +565,7 @@ function morph(from, to, change) {
 }
 function open(i, from) { origin = from || cards[i]; morph(origin, dlg, () => { fill(i); dlg.showModal(); dlg.scrollTop = 0; $("#dt").focus(); document.documentElement.style.overflow = "hidden"; }); }
 function shut() {
-  if (!origin) { origin = cards[current]; origin.scrollIntoView({ block: "nearest" }); }
+  if (!origin) { origin = cards[current]; carousels[sectionOf(PROJECTS[current])].show(current); origin.scrollIntoView({ block: "nearest", inline: "nearest" }); }
   const c = origin;
   morph(dlg, c, () => { dlg.close(); dlg.querySelectorAll("video,iframe").forEach(v => v.remove()); document.documentElement.style.overflow = ""; c.focus({ preventScroll: true }); setHash(""); });
 }
