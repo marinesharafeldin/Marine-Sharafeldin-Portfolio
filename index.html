@@ -9,9 +9,17 @@
 <style>
 /* ---------- SITE COLOURS (each project's own colour is set in the project list further down) ---------- */
 :root{
-  --ink:#241b47;        /* text and the dark band */
-  --violet:#5b45a8;     /* links and buttons */
+  /* Other matching pairs to try (ink / violet):
+     Slate navy: #1b2740 / #2f4468
+     Deep teal: #12333b / #1f5561
+     Forest: #1a3029 / #2f5547
+     Muted plum: #33202f / #5c3a55
+  */
+  --ink:#1b2740;        /* text and the dark band */
+  --violet:#2f4468;     /* main colour: resume button, links and the projects background */
   --paper:#ffffff;      /* page background */
+  --band:var(--violet);       /* same as the main colour, so they always match */
+  --tint:#ffffff;       /* Other highlights background */
   --label:#f7afc5;      /* pattern behind your portrait until the photo is added */
 }
 *{box-sizing:border-box}
@@ -24,7 +32,7 @@ a{color:var(--violet)}
 .wrap{width:min(1180px,100% - 3rem);margin-inline:auto}
 
 /* ---------- Top: photo, blurb, logos ---------- */
-.hero{display:grid;grid-template-columns:240px 1fr 200px;grid-template-areas:"photo text logos";gap:1.5rem 3rem;padding-block:3rem 3.5rem}
+.hero{display:grid;grid-template-columns:200px 1fr 180px;grid-template-areas:"photo text logos";gap:1.5rem 3rem;padding-block:1.75rem 1.75rem}
 .portrait{grid-area:photo;aspect-ratio:4/5;border-radius:4px}
 .intro{grid-area:text;align-self:center}
 h1{font-size:clamp(1.75rem,5.4vw,4.25rem);line-height:.98;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
@@ -43,20 +51,35 @@ h1{font-size:clamp(1.75rem,5.4vw,4.25rem);line-height:.98;letter-spacing:-.035em
 .pic .hint{position:absolute;left:.75rem;bottom:.75rem;background:#fff;color:var(--ink);font-size:.8125rem;line-height:1.3;padding:.35rem .6rem;border-radius:3px}
 
 /* ---------- Carousel ---------- */
-.projects{background:var(--ink);color:#fff;padding-block:3rem 4rem}
+.projects{padding-block:1.5rem 3.5rem}
+.projects.dark{background:var(--band);color:#ffffff}
 h2{font-size:2rem;line-height:1.1;letter-spacing:-.02em;font-weight:750}
-.projects .wrap p{margin-top:.4rem;color:color-mix(in srgb,var(--ink) 18%,#fff)}
+.projects .wrap p{margin-top:.4rem;opacity:.8}
 .close,.step button{background:none;border:1.5px solid currentColor;border-radius:4px}
-.track{list-style:none;display:flex;margin-top:2rem;overflow-x:auto;scroll-snap-type:x proximity;
-  --edge:max(1.5rem,(100vw - 1180px)/2);padding:.5rem 0;scroll-padding-inline:var(--edge);scrollbar-width:none}
-.track::-webkit-scrollbar{display:none}
-.track li{flex:0 0 calc(min(460px,84vw) + 1.25rem);padding-right:1.25rem;scroll-snap-align:start}
-.slide{display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:0;border-radius:4px;overflow:hidden;background:#fff;color:var(--ink);text-align:left}
-.slide .pic{width:100%;aspect-ratio:16/9;flex:none}
-.slide:hover .pic img,.slide:hover .pic svg{filter:saturate(1.25)}
-.label{display:block;background:var(--label);color:var(--on-label);padding:1rem 1.1rem 1.05rem;width:100%;flex:1}
-.label strong{display:block;font-size:1.25rem;line-height:1.15;letter-spacing:-.01em;font-weight:750;text-wrap:balance}
-.label span{display:block;margin-top:.4rem;font-size:.9375rem;line-height:1.35}
+.track{list-style:none;margin:1.35rem auto 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.75rem 1.5rem}
+.slide{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;border-radius:4px}
+.slide .pic{display:block;width:100%;aspect-ratio:16/9;border-radius:4px}
+.label{display:flex;gap:.6rem;margin-top:.85rem}
+.label .dot{margin-top:.38rem}
+.label strong{display:block;font-size:1.125rem;line-height:1.3;font-weight:700;text-wrap:balance}
+.label .org{display:block;margin-top:.15rem;font-size:.9375rem;line-height:1.35;opacity:.8}
+
+/* ---------- Projects pop up in turn, and when pointed at ---------- */
+.track li{position:relative}
+.track li:has(.on){z-index:2}.track li:has(.slide:hover),.track li:has(.slide:focus-visible){z-index:3}
+.slide{position:relative;transition:transform .45s cubic-bezier(.3,1.5,.5,1),color .3s;border-radius:4px;isolation:isolate}
+.slide::before{content:"";position:absolute;inset:-.65rem;z-index:-1;border-radius:7px;background:var(--label);box-shadow:0 1.4rem 2.5rem rgb(0 0 0/.35);opacity:0;transition:opacity .25s}
+.slide.on::before{opacity:1}
+.slide.on{transform:scale(1.09);color:var(--on-label)}
+.slide.on .label .dot{background:currentColor}
+.slide .cue{position:absolute;right:.5rem;bottom:.5rem;padding:.3rem .65rem;border-radius:3px;background:var(--ink);color:#fff;font-size:.8125rem;font-weight:650;opacity:0;transform:translateY(.6rem);transition:.3s .12s}
+.slide.on .cue{opacity:1;transform:none}
+.slide .about{position:absolute;left:-.65rem;right:-.65rem;top:calc(100% + .2rem);padding:.35rem .65rem .75rem;background:var(--label);border-radius:0 0 7px 7px;font-size:.875rem;line-height:1.4;opacity:0;pointer-events:none;transition:opacity .2s}
+@media (hover:hover){.slide.on:hover .about{opacity:1;transition-delay:.15s}}
+
+/* ---------- Section titles ---------- */
+.projects .heading{border-top:2px solid color-mix(in srgb,currentColor 55%,transparent);padding-top:.9rem}
+.projects h2{font-size:2.4rem;font-weight:800}
 
 /* ---------- Expanded project ---------- */
 dialog{width:min(1060px,100vw - 2rem);max-width:none;max-height:calc(100dvh - 2rem);padding:0;border:0;border-radius:6px;background:#fff;color:var(--ink);overflow:auto;overscroll-behavior:contain}
@@ -90,11 +113,11 @@ dialog header p{margin-top:.35rem}
 .legend{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto auto;gap:.5rem 1.75rem;font-size:.9375rem;line-height:1.3}
 .legend li,.highlights .grid p{display:flex;gap:.5rem}
 .legend li{align-items:center}
-.dot{flex:none;width:.7rem;height:.7rem;border-radius:50%;background:var(--dot)}
+.dot{flex:none;width:.7rem;height:.7rem;border-radius:50%;background:var(--dot);box-shadow:inset 0 0 0 1px rgb(36 27 71/.18)}
 .highlights .grid .dot{margin-top:.22rem}
 
 /* ---------- Other highlights ---------- */
-.highlights{padding-top:3rem}
+.highlights{background:var(--tint);padding-block:3rem .5rem}
 .highlights h2{font-size:1.5rem}
 .highlights .grid{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1.5rem}
 .highlights .pic{aspect-ratio:3/2;border-radius:4px}
@@ -106,13 +129,15 @@ footer p{font-size:1.1875rem}
 
 @supports (view-transition-name:a){::view-transition-group(slide){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}}
 @media (max-width:900px){
+  .track{grid-template-columns:repeat(2,minmax(0,1fr))}
   .highlights .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .hero{grid-template-columns:clamp(104px,26vw,200px) 1fr;grid-template-areas:"photo text" "logos logos";gap:1rem clamp(1rem,3.5vw,2rem);padding-block:1.25rem 2.5rem}
   .logos{flex-direction:row;align-items:center;gap:2rem;margin-top:.75rem}.logo{flex:0 1 180px}
   .body{grid-template-columns:1fr;gap:1.5rem}.words{position:static;order:-1}
 }
 @media (max-width:560px){
-  .highlights{padding-top:2.25rem}.highlights .grid{gap:1.25rem .85rem}.highlights p{font-size:.8125rem}
+  .track{gap:1.5rem 1rem}.label strong{font-size:1rem}.label .org{font-size:.8125rem}.slide.on{transform:scale(1.03)}.slide::before{inset:-.45rem}
+  .highlights{padding-block:2.25rem .5rem}.highlights .grid{gap:1.25rem .85rem}.highlights p{font-size:.8125rem}
   .wrap{width:calc(100% - 2.5rem)}
   .intro{align-self:start}.blurb{margin-top:.75rem;line-height:1.5}.links{margin-top:1.1rem;gap:.6rem 1.1rem}.resume{padding:.6rem 1rem}
   .portrait .hint{left:.35rem;bottom:.35rem;font-size:.6875rem}
@@ -142,15 +167,15 @@ footer p{font-size:1.1875rem}
   </div>
 </section>
 
-<section class="projects" aria-labelledby="ph">
-  <div class="wrap heading"><div><h2 id="ph">Projects</h2><p>Click one to see full project</p></div><ul class="legend" id="legend"></ul></div>
-  <ul class="track" id="track"></ul>
+<section class="projects dark" aria-labelledby="ph">
+  <div class="wrap heading"><div><h2 id="ph">Projects and experience</h2><p>Click one to see full project</p></div><ul class="legend" id="legend"></ul></div>
+  <ul class="track wrap" id="projects"></ul>
 </section>
 
-<section class="highlights wrap" aria-labelledby="hh">
+<section class="highlights" aria-labelledby="hh"><div class="wrap">
   <h2 id="hh">Other highlights</h2>
   <ul class="grid" id="highlights"></ul>
-</section>
+</div></section>
 </main>
 
 <footer class="wrap"><p> Always open to chatting! <a href="mailto:sharafem@mcmaster.ca">sharafem@mcmaster.ca</a></p></footer>
@@ -162,11 +187,11 @@ footer p{font-size:1.1875rem}
    YOUR PROJECTS: edit the words between the quotes.
    photo : photos are found by name in the images folder.
            "marble-game" looks for marble-game-1, marble-game-2, and so on.
-           Number 1 is the carousel cover. When the project opens, all of them
+           Number 1 is the cover. When the project opens, all of them
            appear in order, uncropped, in one scrolling column.
    category : "formula", "engineering", "work", "leadership" or "activities".
            Sets the colour. Change names and colours in CATEGORIES just below.
-   crop  : the part of photo 1 to keep in view on the carousel card:
+   crop  : the part of photo 1 to keep in view on the project card:
            "center", "top", "bottom", "left" or "right". Cards are 16:9.
    video : plays after the photos when the project opens. Leave it "" for none.
            Use a YouTube link, or a file you uploaded: "images/marble-game.mp4"
@@ -175,7 +200,7 @@ footer p{font-size:1.1875rem}
              { text: "Watch the demo", url: "https://youtube.com/..." },
              { text: "Read the report", url: "images/report.pdf" }
    To add a project, copy one { ... }, block, paste it, and change it.
-   The order here is the order in the carousel.
+   The order here is the order in the grid.
    ===================================================================== */
 const CATEGORIES = {
   formula:     { name: "Formula Electric",         color: "#ef6b6b" },
@@ -187,27 +212,6 @@ const CATEGORIES = {
 
 const PROJECTS = [
   {
-    photo: "marble-game",
-    category: "engineering",
-    crop: "center",
-    title: "MDL 1st Place - Marble balancing desk toy",
-    org: "McMaster Designathon",
-    role: "First place, team of four",
-    summary: "B-Balanced is a tilting marble maze for a quick, focused break at the office. Geared knobs make it precise to control without needing fine dexterity, so a wide range of ages can play.",
-    did: [
-      "Had 24 hours to design and prototype a tabletop game that helps with office burnout.",
-      "Designed it to get workers up from their desks and to build focus and hand-eye coordination. It's repeatable, and challenging without being addictive.",
-      "Made the maze tops swappable with magnets, so workers can trade them with each other, which adds a social element.",
-      "Built a 4:1 planetary gear set into each knob: four turns of the knob make one turn at the board, so big hand movements become small, controlled tilts.",
-      "Used a two-axis linkage, with one knob per axis, so the marble can roll in any direction.",
-      "Supported each knob on a bearing and made it large and ridged, so it turns smoothly and is easy to hold."
-    ],
-    video: "",
-    links: [
-      { text: "View on Devpost", url: "https://devpost.com/software/b-balanced" }
-    ]
-  },
-  {
     photo: "anti-torsion-bars",
     category: "formula",
     crop: "center",
@@ -218,39 +222,6 @@ const PROJECTS = [
     did: [
       "Designing and manufacturing both the front and rear bars.",
       "Running the vehicle dynamics calculations behind the design."
-    ],
-    video: "",
-    links: [
-    ]
-  },
-  {
-    photo: "artificial-placenta",
-    category: "work",
-    crop: "center",
-    title: "Neonatal artificial placenta research",
-    org: "Dr. Ravi's lab",
-    role: "Undergraduate researcher",
-    summary: "A dual-function microfluidic platform to assist pre-term babies.",
-    did: [
-      "Working with a mechanical engineering PhD candidate on a hybrid manufacturing process for the platform.",
-      "Making it with co-axial pneumatic polymer printing."
-    ],
-    video: "",
-    links: [
-    ]
-  },
-  {
-    photo: "roll-hoop",
-    category: "formula",
-    crop: "center",
-    title: "Pushbar and roll hoop mounting",
-    org: "McMaster Formula Electric",
-    role: "Chassis and suspension design member",
-    summary: "A more ergonomic pushbar for the car, and a check that the roll hoop mounts would hold.",
-    did: [
-      "Helped redesign the pushbar around ergonomic concerns.",
-      "Produced new designs to reduce the roll hoop height.",
-      "Ran FEA on composite balsa wood hard-points to validate the roll hoop mounting design."
     ],
     video: "",
     links: [
@@ -274,6 +245,60 @@ const PROJECTS = [
     ]
   },
   {
+    photo: "artificial-placenta",
+    category: "work",
+    crop: "center",
+    title: "Neonatal artificial placenta research",
+    org: "Dr. Ravi's lab",
+    role: "Undergraduate researcher",
+    summary: "A dual-function microfluidic platform to assist pre-term babies.",
+    did: [
+      "Working with a mechanical engineering PhD candidate on a hybrid manufacturing process for the platform.",
+      "Making it with co-axial pneumatic polymer printing."
+    ],
+    video: "",
+    links: [
+    ]
+  },
+  {
+    photo: "robotics-challenge",
+    category: "work",
+    crop: "center",
+    title: "High school robotics capstone",
+    org: "Jetson Infinity",
+    role: "AI and robotics facilitator, March to July 2025",
+    summary: "A two-week robotics challenge that takes high school students through the engineering design process.",
+    did: [
+      "Led students through the challenge and worked with teachers to keep classes engaged.",
+      "Operated and repaired the robotic arms.",
+      "Taught Python fundamentals and business models."
+    ],
+    video: "",
+    links: [
+    ]
+  },
+  {
+    photo: "marble-game",
+    category: "engineering",
+    crop: "center",
+    title: "MDL 1st Place - Marble balancing desk toy",
+    org: "McMaster Designathon",
+    role: "First place, team of four",
+    summary: "B-Balanced is a tilting marble maze for a quick, focused break at the office. Geared knobs make it precise to control without needing fine dexterity, so a wide range of ages can play.",
+    did: [
+      "Had 24 hours to design and prototype a tabletop game that helps with office burnout.",
+      "Designed it to get workers up from their desks and to build focus and hand-eye coordination. It's repeatable, and challenging without being addictive.",
+      "Made the maze tops swappable with magnets, so workers can trade them with each other, which adds a social element.",
+      "Built a 4:1 planetary gear set into each knob: four turns of the knob make one turn at the board, so big hand movements become small, controlled tilts.",
+      "Used a two-axis linkage, with one knob per axis, so the marble can roll in any direction.",
+      "Supported each knob on a bearing and made it large and ridged, so it turns smoothly and is easy to hold."
+    ],
+    video: "",
+    links: [
+      { text: "View on Devpost", url: "https://devpost.com/software/b-balanced" }
+    ]
+  },
+  {
     photo: "buildathon",
     category: "leadership",
     crop: "center",
@@ -285,6 +310,23 @@ const PROJECTS = [
       "Led the organizing as director, with a team of 10.",
       "Managed $7,000 in sponsor funds.",
       "Brought in 10 industry professionals and partners."
+    ],
+    video: "",
+    links: [
+    ]
+  },
+  {
+    photo: "roll-hoop",
+    category: "formula",
+    crop: "center",
+    title: "Pushbar and roll hoop mounting",
+    org: "McMaster Formula Electric",
+    role: "Chassis and suspension design member",
+    summary: "A more ergonomic pushbar for the car, and a check that the roll hoop mounts would hold.",
+    did: [
+      "Helped redesign the pushbar around ergonomic concerns.",
+      "Produced new designs to reduce the roll hoop height.",
+      "Ran FEA on composite balsa wood hard-points to validate the roll hoop mounting design."
     ],
     video: "",
     links: [
@@ -305,23 +347,6 @@ const PROJECTS = [
       "Kept it hygienic: the bag cinches shut on its own, so the client never has to tie it.",
       "Redesigned the connectors to attach outside the rods after thinner versions broke.",
       "Result: 156 g, 30 cm long when folded, about 1 m of reach, and extends in about a second."
-    ],
-    video: "",
-    links: [
-    ]
-  },
-  {
-    photo: "robotics-challenge",
-    category: "work",
-    crop: "center",
-    title: "High school robotics capstone",
-    org: "Jetson Infinity",
-    role: "AI and robotics facilitator, March to July 2025",
-    summary: "A two-week robotics challenge that takes high school students through the engineering design process.",
-    did: [
-      "Led students through the challenge and worked with teachers to keep classes engaged.",
-      "Operated and repaired the robotic arms.",
-      "Taught Python fundamentals and business models."
     ],
     video: "",
     links: [
@@ -401,9 +426,8 @@ HIGHLIGHTS.forEach(h => {
   li.append(pic, cap); $("#highlights").append(li);
 });
 
-/* Carousel. The list is repeated so it can go round forever without rewinding. */
-const SECONDS_PER_PROJECT = 2.15;
-const track = $("#track"), dlg = $("#dlg"), N = PROJECTS.length, cards = [];
+/* Project grid */
+const dlg = $("#dlg"), N = PROJECTS.length, cards = [];
 const calm = matchMedia("(prefers-reduced-motion:reduce)");
 function paint(box, p) {
   const color = colorOf(p);
@@ -414,51 +438,33 @@ function paint(box, p) {
 function addSet(real) {
   PROJECTS.forEach((p, i) => {
     const b = el("button", "slide"), label = el("span", "label"), pic = el("span", "pic"), li = el("li");
-    label.append(el("strong", "", p.title), el("span", "", p.org));
+    const text = el("span"); text.append(el("strong", "", p.title), el("span", "org", p.org));
+    label.append(dot(colorOf(p)), text);
     paint(b, p); standIn(pic, `${p.photo}-1`);
     find(`${p.photo}-1`).then(u => {
       if (!u) return;
-      showPhoto(pic, u, "");
+      showPhoto(pic, u, ""); pic.append(el("span", "cue", "Click me"));
       pic.firstChild.style.objectPosition = p.crop || "center";
     });
-    b.append(label, pic); b.setAttribute("aria-haspopup", "dialog");
+    pic.append(el("span", "cue", "Click me"));
+    b.append(pic, label); b.append(el("span", "about", p.summary)); b.setAttribute("aria-haspopup", "dialog");
     b.onclick = () => open(i, b);
     if (real) cards.push(b); else { li.setAttribute("aria-hidden", "true"); b.tabIndex = -1; }
-    li.append(b); track.append(li);
+    li.append(b); $("#projects").append(li);
   });
 }
-addSet(false); addSet(true); addSet(false);
-const leftOf = n => track.children[n].getBoundingClientRect().left - track.children[0].getBoundingClientRect().left;
-const setWidth = () => leftOf(N);
-const edge = () => parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
-const fillTrack = () => { while (track.scrollWidth < setWidth() * 2 + innerWidth * 2) addSet(false); };
-/* Slips back by exactly one full list when needed. The view is identical, so it can't be seen. */
-function wrapAround() {
-  const set = setWidth(), start = set - edge();
-  if (track.scrollLeft >= start + set - 2) track.scrollLeft -= set;
-  else if (track.scrollLeft < start - 2) track.scrollLeft += set;
-}
-const toCard = (n, behavior) => track.scrollTo({ left: leftOf(n) - edge(), behavior });
-function nearest() {
-  const x = track.scrollLeft + edge(); let best = 0;
-  for (let n = 1; n < track.children.length; n++) if (Math.abs(leftOf(n) - x) < Math.abs(leftOf(best) - x)) best = n;
-  return best;
-}
-fillTrack();
-toCard(N, "instant");
-let restUntil = 0, settle;
-const rest = ms => { restUntil = Date.now() + ms; };
-["pointerdown", "touchmove", "wheel"].forEach(e => track.addEventListener(e, () => rest(2500), { passive: true }));
-track.addEventListener("focusin", () => { if (track.querySelector(":focus-visible")) rest(8000); });
-track.addEventListener("scroll", () => { clearTimeout(settle); settle = setTimeout(wrapAround, 160); }, { passive: true });
-addEventListener("resize", () => { fillTrack(); if (!dlg.open) toCard(N, "instant"); });
-/* Moves along by itself, waiting while someone points at or touches a project. */
-setInterval(() => {
-  if (calm.matches || dlg.open || document.hidden || Date.now() < restUntil) return;
-  if (matchMedia("(hover:hover)").matches && track.matches(":hover")) return;
-  wrapAround();
-  toCard(nearest() + 1, "smooth");
-}, SECONDS_PER_PROJECT * 1000);
+addSet(true);
+/* Each project pops up in turn. Pointing at one takes over, and an open project pauses it. */
+const SECONDS_PER_PROJECT = 3;
+let popped = -1, holding = false;
+const pop = i => { popped = i; cards.forEach((c, n) => c.classList.toggle("on", n === i)); };
+cards.forEach((c, i) => {
+  c.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { holding = true; pop(i); } });
+  c.addEventListener("pointerleave", () => { holding = false; });
+  c.addEventListener("focus", () => { if (c.matches(":focus-visible")) { holding = true; pop(i); } });
+  c.addEventListener("blur", () => { holding = false; });
+});
+setInterval(() => { if (!holding && !calm.matches && !dlg.open && !document.hidden) pop((popped + 1) % N); }, SECONDS_PER_PROJECT * 1000);
 
 /* Expanded project */
 let current = 0, origin = null;
@@ -511,10 +517,9 @@ function morph(from, to, change) {
 }
 function open(i, from) { origin = from || cards[i]; morph(origin, dlg, () => { fill(i); dlg.showModal(); dlg.scrollTop = 0; $("#dt").focus(); document.documentElement.style.overflow = "hidden"; }); }
 function shut() {
-  if (!origin) { origin = cards[current]; toCard(N + current, "instant"); }
+  if (!origin) { origin = cards[current]; origin.scrollIntoView({ block: "nearest" }); }
   const c = origin;
   morph(dlg, c, () => { dlg.close(); dlg.querySelectorAll("video,iframe").forEach(v => v.remove()); document.documentElement.style.overflow = ""; c.focus({ preventScroll: true }); setHash(""); });
-  rest(1500);
 }
 dlg.addEventListener("cancel", e => { e.preventDefault(); shut(); });
 dlg.addEventListener("click", e => { if (e.target === dlg) shut(); });
