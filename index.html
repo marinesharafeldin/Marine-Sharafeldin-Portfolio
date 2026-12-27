@@ -45,7 +45,7 @@ h1{font-size:clamp(1.75rem,5.4vw,4.25rem);line-height:.98;letter-spacing:-.035em
 /* ---------- Carousel ---------- */
 .projects{background:var(--ink);color:#fff;padding-block:3rem 4rem}
 h2{font-size:2rem;line-height:1.1;letter-spacing:-.02em;font-weight:750}
-.projects .wrap p{color:color-mix(in srgb,var(--ink) 18%,#fff)}
+.projects .wrap p{margin-top:.4rem;color:color-mix(in srgb,var(--ink) 18%,#fff)}
 .close,.step button{background:none;border:1.5px solid currentColor;border-radius:4px}
 .track{list-style:none;display:flex;margin-top:2rem;overflow-x:auto;scroll-snap-type:x proximity;
   --edge:max(1.5rem,(100vw - 1180px)/2);padding:.5rem 0;scroll-padding-inline:var(--edge);scrollbar-width:none}
@@ -86,8 +86,8 @@ dialog header p{margin-top:.35rem}
 .step{display:flex;justify-content:space-between;gap:1rem;padding:0 1.5rem 1.5rem}
 .step button{padding:.6rem 1rem;font-weight:600}
 
-.heading{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1.25rem}
-.legend{list-style:none;margin:.75rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem 1.1rem;font-size:.9375rem;line-height:1.3}
+.heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.9rem 2rem}
+.legend{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto auto;gap:.5rem 1.75rem;font-size:.9375rem;line-height:1.3}
 .legend li,.highlights .grid p{display:flex;gap:.5rem}
 .legend li{align-items:center}
 .dot{flex:none;width:.7rem;height:.7rem;border-radius:50%;background:var(--dot)}
@@ -143,7 +143,7 @@ footer p{font-size:1.1875rem}
 </section>
 
 <section class="projects" aria-labelledby="ph">
-  <div class="wrap"><div class="heading"><h2 id="ph">Projects</h2><p>Select one to see the full project.</p></div><ul class="legend" id="legend"></ul></div>
+  <div class="wrap heading"><div><h2 id="ph">Projects</h2><p>Click one to see full project</p></div><ul class="legend" id="legend"></ul></div>
   <ul class="track" id="track"></ul>
 </section>
 
