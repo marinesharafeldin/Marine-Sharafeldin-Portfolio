@@ -6,6 +6,7 @@
 <title>Marine Sharafeldin, mechanical engineering portfolio</title>
 <meta name="description" content="Projects by Marine Sharafeldin, a mechanical engineering student at McMaster with a physiology degree from McGill.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/schibsted-grotesk@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/shantell-sans@5/index.css">
 <style>
 /* ---------- SITE COLOURS (each project's own colour is set in the project list further down) ---------- */
 :root{
@@ -57,7 +58,6 @@ h1{font-size:clamp(1.75rem,5.4vw,4.25rem);line-height:.98;letter-spacing:-.035em
 .projects.dark{background:var(--band);color:#ffffff}
 h2{font-size:2rem;line-height:1.1;letter-spacing:-.02em;font-weight:750}
 .projects .wrap p{margin-top:.4rem;opacity:.8}
-.close,.step button{background:none;border:1.5px solid currentColor;border-radius:4px}
 .rail{position:relative;margin-top:1.35rem;--card:min(330px,70vw)}
 .track{list-style:none;display:flex;gap:1.5rem;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 -6px;padding:6px;scroll-padding-inline:6px}
 .track::-webkit-scrollbar{display:none}
@@ -86,44 +86,36 @@ h2{font-size:2rem;line-height:1.1;letter-spacing:-.02em;font-weight:750}
 .projects .heading{border-top:2px solid color-mix(in srgb,currentColor 55%,transparent);padding-top:.9rem}
 .projects h2{font-size:2.4rem;font-weight:800}
 
-/* ---------- Expanded project ---------- */
-dialog{width:min(1000px,100vw - 2rem);max-width:none;max-height:calc(100dvh - 2rem);padding:0;border:0;border-radius:6px;background:#fff;color:var(--ink);overflow:auto;overscroll-behavior:contain}
+/* ---------- Expanded project: a page from a notebook ---------- */
+dialog{border:0;padding:0;color:var(--ink)}
 dialog::backdrop{background:color-mix(in srgb,var(--ink) 80%,transparent)}
-dialog header{position:sticky;top:0;z-index:2;background:var(--label);color:var(--on-label);display:flex;justify-content:space-between;align-items:start;gap:1rem;padding:1.25rem 1.5rem}
-dialog h3{font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.08;letter-spacing:-.02em;font-weight:800}
-dialog h3:focus-visible{outline:0}
-dialog header p{margin-top:.35rem}
-.close{flex:none;padding:.45rem .9rem;font-weight:650}
-.close:hover{background:var(--on-label);color:var(--label);border-color:var(--on-label)}
-.step button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-.body{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"lead side" "words side";grid-template-rows:auto 1fr;gap:0 2.25rem;padding:1.5rem;align-items:start}
-.lead{grid-area:lead}.words{grid-area:words}.side{grid-area:side;display:grid;gap:1.25rem}
-/* Photos stay small beside the writing: the first one full width, the rest two per row. Click one to enlarge. */
-.photos{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
-.photos .shot{padding:0;border:0;background:#eef1f5;border-radius:3px;overflow:hidden;cursor:zoom-in;display:block}
-.photos .shot:first-child{grid-column:1/-1}
-.photos .shot img{display:block;width:100%;height:auto;max-height:260px;object-fit:contain}
-.photos .shot:not(:first-child) img{aspect-ratio:4/3;object-fit:cover}
-.photos .shot:last-child:nth-child(even){grid-column:1/-1}.photos .shot:last-child:nth-child(even) img{aspect-ratio:auto;object-fit:contain}
-.photos .shot:hover{outline:3px solid var(--label)}
-.photos .main{grid-column:1/-1}
-.facts h4{margin:0 0 .35rem!important}.facts dl{margin:0;border-top:2px solid var(--ink)}
-.facts dl div{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;border-bottom:1px solid #d3dae4;font-size:.9375rem;line-height:1.35}
-.facts dt{flex:0 1 auto}.facts dd{margin:0;font-weight:700;text-align:right}
-#zoom{width:auto;max-width:96vw;max-height:96vh;background:none;overflow:visible;cursor:zoom-out}#zoom img{display:block;max-width:96vw;max-height:94vh;background:#fff;border-radius:3px}
-.side video,.side iframe{display:block;width:100%;border:0;border-radius:3px;background:#000}
-.side video{max-height:85vh}
-.side iframe{aspect-ratio:16/9}
-.main{aspect-ratio:16/9;border-radius:3px}
-.summary{font-size:1.1875rem;line-height:1.5}
-.body h4{margin:1.5rem 0 .5rem;font-size:1rem;font-weight:750}
-.body ul{padding-left:1.15rem}
-.body li+li{margin-top:.5rem}
-.project-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
-.project-links a{background:var(--violet);color:#fff;text-decoration:none;font-weight:650;padding:.55rem 1rem;border-radius:4px}
-.project-links a:hover{background:var(--ink)}
-.step{display:flex;justify-content:space-between;gap:1rem;padding:0 1.5rem 1.5rem}
-.step button{padding:.6rem 1rem;font-weight:600}
+#dlg{width:min(1040px,100vw - 2rem);max-width:none;max-height:calc(100dvh - 2rem);overflow:auto;overscroll-behavior:contain;padding:2.4rem 2.8rem 2rem 4.6rem;border-radius:3px;
+  background-color:#fbfdfe;background-image:linear-gradient(90deg,transparent 3.2rem,#e79a9a 3.2rem,#e79a9a calc(3.2rem + 2px),transparent calc(3.2rem + 2px)),linear-gradient(#d5e3ed 1px,transparent 1px),linear-gradient(90deg,#d5e3ed 1px,transparent 1px);background-size:100% 100%,24px 24px,24px 24px;background-attachment:local}
+.close{float:right;margin-left:1rem;padding:.3rem 0;background:none;border:0;font-weight:650;text-decoration:underline;text-underline-offset:.2em}
+#dlg h3{display:inline;font:700 clamp(1.6rem,3.6vw,2.3rem)/1.35 "Shantell Sans Variable",cursive;letter-spacing:-.01em;padding:0 .25em 0 .1em;
+  background:linear-gradient(transparent 52%,color-mix(in srgb,var(--label) 75%,transparent) 52%,color-mix(in srgb,var(--label) 75%,transparent) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#dlg h3:focus-visible{outline:0}
+.by{margin-top:.5rem;font:400 1.0625rem/1.5 "Shantell Sans Variable",cursive;color:#3d4c66}
+.cols{display:grid;grid-template-columns:350px minmax(0,1fr);gap:2.6rem;margin-top:1.8rem;align-items:start}
+.figs{display:grid;gap:1.7rem}
+.figs figure{position:relative;margin:0;background:#fff;padding:.55rem .55rem .5rem;box-shadow:0 3px 10px rgb(27 39 64/.22);transform:rotate(-1.3deg)}
+.figs figure:nth-child(even){transform:rotate(1.1deg);margin-left:1.4rem}
+.figs figure:before{content:"";position:absolute;z-index:1;top:-13px;left:50%;width:92px;height:25px;margin-left:-46px;background:rgb(244 226 158/.85);transform:rotate(-2deg);box-shadow:0 1px 2px rgb(0 0 0/.14)}
+/* Three or more photos: the first one is big, the rest go two per row. */
+.figs:has(figure:nth-child(3)){grid-template-columns:1fr 1fr;gap:1.7rem 1rem}
+.figs:has(figure:nth-child(3)) figure:first-child{grid-column:1/-1}
+.figs:has(figure:nth-child(3)) figure:not(:first-child){margin-left:0}
+.figs:has(figure:nth-child(3)) figure:not(:first-child) img{aspect-ratio:1;object-fit:cover}
+.figs:has(figure:nth-child(3)) figure:not(:first-child):before{width:64px;margin-left:-32px;height:21px;top:-11px}
+.figs figure button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.figs img{display:block;width:100%;height:auto}.figs .main{aspect-ratio:16/9}
+.figs figcaption{font:600 1.0625rem/1.25 "Shantell Sans Variable",cursive;color:#b8322b;text-align:center;padding:.5rem .3rem .15rem}
+.figs video,.figs iframe{display:block;width:100%;border:0;background:#000}.figs iframe{aspect-ratio:16/9}
+.story{line-height:1.6}.story p{text-wrap:pretty}.story p+p{margin-top:1.05em}.story a{font-weight:650;margin-right:1.25rem}
+.foot{margin-top:1.8rem;text-align:right}
+.onward{background:none;border:0;padding:0;font:600 1.125rem/1.3 "Shantell Sans Variable",cursive;color:#b8322b;text-decoration:underline;text-underline-offset:.2em}
+.onward:hover,.close:hover{text-decoration-thickness:3px}
+#zoom{max-width:96vw;max-height:96vh;background:none;overflow:visible;cursor:zoom-out}#zoom img{display:block;max-width:96vw;max-height:94vh;background:#fff;border-radius:3px}
 
 .heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.9rem 2rem}
 .legend{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto auto;gap:.5rem 1.75rem;font-size:.9375rem;line-height:1.3}
@@ -149,7 +141,8 @@ footer p{font-size:1.1875rem}
   .highlights .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .hero{grid-template-columns:clamp(104px,26vw,200px) 1fr;grid-template-areas:"photo text" "logos logos";gap:1rem clamp(1rem,3.5vw,2rem);padding-block:1.25rem 2.5rem}
   .logos{flex-direction:row;align-items:center;gap:2rem;margin-top:.75rem}.logo{flex:0 1 180px}
-  .body{grid-template-columns:minmax(0,1fr);grid-template-areas:"lead" "side" "words";grid-template-rows:none;gap:1.25rem}.words h4:first-child{margin-top:0}
+  #dlg{padding:1.3rem 1.1rem 1.3rem 2.1rem;background-image:linear-gradient(90deg,transparent 1.2rem,#e79a9a 1.2rem,#e79a9a calc(1.2rem + 2px),transparent calc(1.2rem + 2px)),linear-gradient(#d5e3ed 1px,transparent 1px),linear-gradient(90deg,#d5e3ed 1px,transparent 1px)}
+  .cols{grid-template-columns:minmax(0,1fr);gap:1.6rem}.figs figure:nth-child(even){margin-left:0}
 }
 @media (max-width:560px){
   .arrow{width:2.35rem;height:2.35rem;margin-top:-1.175rem}.arrow.left{left:-.7rem}.arrow.right{right:-.7rem}
@@ -157,7 +150,6 @@ footer p{font-size:1.1875rem}
   .wrap{width:calc(100% - 2.5rem)}
   .intro{align-self:start}.blurb{margin-top:.75rem;line-height:1.5}.links{margin-top:1.1rem;gap:.6rem 1.1rem}.resume{padding:.6rem 1rem}
   .portrait .hint{left:.35rem;bottom:.35rem;font-size:.6875rem}
-  .body{padding:1.1rem}dialog header{padding:1rem 1.1rem}.step{padding:0 1.1rem 1.1rem}
 }
 @media (prefers-reduced-motion:reduce){.arrow.right:not(:disabled){animation:none}*{scroll-behavior:auto!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
@@ -218,16 +210,14 @@ footer p{font-size:1.1875rem}
    photo : photos are found by name in the images folder.
            "marble-game" looks for marble-game-1, marble-game-2, and so on.
            Number 1 is the cover. When the project opens, all of them
-           appear in order, uncropped, in one scrolling column.
+           appear in order, taped down the left side of the page.
    category : "formula", "engineering", "work", "leadership" or "activities".
            Sets the colour and the carousel: formula and engineering go under Projects,
            work and leadership go under Experience. Change names and colours in CATEGORIES just below.
    crop  : the part of photo 1 to keep in view on the project card:
            "center", "top", "bottom", "left" or "right". Cards are 16:9.
-   challenge : a short paragraph on the problem. Leave it "" for none.
-   did   : the "What I did" bullets.
-   facts : the small table beside the write-up, one ["Label", "Value"] per line.
-           Its heading is "Key details" unless you add a factsTitle line.
+   story : the write-up. Each line in quotes is one paragraph.
+   captions : the handwritten note under each photo, in order. Use "" for no note.
    video : plays after the photos when the project opens. Leave it "" for none.
            Use a YouTube link, or a file you uploaded: "images/marble-game.mp4"
    links : buttons at the end of the project. Leave it empty for none.
@@ -253,22 +243,13 @@ const PROJECTS = [
     title: "Front anti-torsion bar",
     org: "McMaster Formula Electric",
     role: "Chassis and suspension design member, in progress",
-    summary: "A front U-bar for McMaster's electric race car, designed from scratch to be light, affordable and quick to adjust.",
-    challenge: "Last year's car used a decoupled system, so there was no front bar to start from. Its suspension settings were also very hard to change, so easy adjustment and interchangeable parts became the main goals.",
-    did: [
-      "Worked with the vehicle dynamics team to calculate the lever arm length, inner and outer bar diameter, material and mounting position, keeping the drop links vertical at the nominal setting.",
-      "Welded the lever arms to the bar, since splines were outside the budget.",
-      "Ran the bar under the chassis to allow for welding and to avoid the steering, brakes and other components.",
-      "Solved interference with the control arms by recessing the bearings into the chassis. I ruled out a combined mount because of the load it would put on the chassis.",
-      "Checked bending under cornering loads with FEA.",
-      "Designed two-part mounts that bolt together, so the bar comes out easily and the expensive machined parts can be reused."
+    story: [
+      "Last year's car ran a decoupled system, so there was no front U-bar to start from. Its suspension settings were also really hard to adjust, so my main goal was a bar that's easy to change, light and affordable.",
+      "Vehicle dynamics needed a stiffness of 50,000 Nm/rad, with a range of 40,000 to 100,000. With their help, I ran a lot of calculations to find the right lever arm length, bar diameters, material and mounting position. Splines weren't in the budget, so I chose to weld the lever arms on. That meant running the bar under the chassis instead of through it, which also keeps it clear of the steering and brakes.",
+      "Mounting it was the hard part, because the control arms were in the way. I considered a 2-in-1 mount, but decided against it because of the load on the chassis. Instead, I pushed the bearings down into the chassis and used FEA to make sure it would barely bend. Our target factor of safety was 1.5, and the lowest I saw in cornering was 5.17.",
+      "The mounts are expensive to machine, so I split each one into two parts that bolt together. The bar can come out and the mounts can be reused."
     ],
-    facts: [
-      ["Nominal stiffness", "50,000 Nm/rad"],
-      ["Required range", "40,000 to 100,000 Nm/rad"],
-      ["Target factor of safety", "1.5"],
-      ["Lowest factor of safety in FEA", "5.17"]
-    ],
+    captions: ["The bar, lever arms and drop links"],
     video: "",
     links: [
     ]
@@ -280,21 +261,12 @@ const PROJECTS = [
     title: "Roll hoop redesign",
     org: "McMaster Formula Electric",
     role: "Chassis and suspension design member",
-    summary: "A lower, lighter and sleeker main roll hoop for McMaster's electric race car.",
-    challenge: "Our main roll hoop is very tall compared with other teams' cars, which adds weight and hurts aerodynamics. A new one had to meet every FSAE safety rule and fit around our chassis, firewall and suspension.",
-    did: [
-      "Designed a new version that sits lower and further forward.",
-      "Squared off the top curve for a lighter, more aerodynamic shape.",
-      "Estimated the mass, which showed a drop in both weight and volume.",
-      "Created drawings for all the components.",
-      "Ran FEA on the balsa wood hard-points, which the team had no data on.",
-      "Helped redesign the car's pushbar around ergonomic concerns."
+    story: [
+      "Our main roll hoop is very tall compared to the competition, which hurts us on both weight and aerodynamics. I designed a new one that follows all the FSAE safety rules and still fits around our chassis, firewall and suspension.",
+      "My version sits 17 cm further forward and 8 cm lower. The side mounts moved 15 cm forward and the back mounts 20 cm. I also squared off the top curve, which makes it lighter and sleeker, and my mass estimates came out lower than the old design. I made the drawings for every component.",
+      "The team also didn't have any data on our balsa wood hard-points, so I ran the FEA on those. Separately, I helped redesign the pushbar to make it more ergonomic."
     ],
-    facts: [
-      ["Hoop position", "17 cm forward, 8 cm lower"],
-      ["Side mounts", "15 cm forward"],
-      ["Back mounts", "20 cm forward"]
-    ],
+    captions: ["EV6 and EV8 hoops, front and side"],
     video: "",
     links: [
     ]
@@ -306,21 +278,12 @@ const PROJECTS = [
     title: "MDL 1st Place - Marble balancing desk toy",
     org: "McMaster Designathon",
     role: "First place, team of four",
-    summary: "B-Balanced is a tilting marble maze for a quick, focused break at the office. Geared knobs make it precise to control without needing fine dexterity, so a wide range of ages can play.",
-    challenge: "",
-    did: [
-      "Had 24 hours to design and prototype a tabletop game that helps with office burnout.",
-      "Designed it to get workers up from their desks and to build focus and hand-eye coordination. It's repeatable, and challenging without being addictive.",
-      "Made the maze tops swappable with magnets, so workers can trade them with each other, which adds a social element.",
-      "Built a 4:1 planetary gear set into each knob: four turns of the knob make one turn at the board, so big hand movements become small, controlled tilts.",
-      "Used a two-axis linkage, with one knob per axis, so the marble can roll in any direction.",
-      "Supported each knob on a bearing and made it large and ridged, so it turns smoothly and is easy to hold."
+    story: [
+      "We had 24 hours to design and prototype a tabletop game that helps with office burnout. Ours is B-Balanced, a tilting marble maze that gets you up from your desk for a few minutes. It took first place.",
+      "To make it precise to control, we built a 4:1 planetary gear set into each knob. Four turns of the knob make one turn at the board, so big hand movements become small, controlled tilts. Each knob controls one axis of a two-axis linkage, so the marble can roll in any direction.",
+      "The knobs sit on bearings and are large and ridged, so they turn smoothly and don't need fine dexterity. The maze tops are magnetic, so you can swap them and trade with people you work with."
     ],
-    facts: [
-      ["Time", "24 hours"],
-      ["Gear ratio", "4:1 planetary"],
-      ["Result", "First place"]
-    ],
+    captions: ["The final design", "", "The planetary gear set"],
     video: "",
     links: [
       { text: "View on Devpost", url: "https://devpost.com/software/b-balanced" }
@@ -333,21 +296,13 @@ const PROJECTS = [
     title: "Row-blox - Gamified exercise for muscular dystrophy",
     org: "MedSprint competition",
     role: "Top 10 finish, 24-hour challenge",
-    summary: "A rowing machine that adapts to the user's strength and turns exercise into a video game, for people with muscular dystrophy.",
-    challenge: "Muscular dystrophy is a degenerative disease with no cure. Exercise helps manage it, but a 2025 study of 830 people with neuromuscular conditions found that only 33% did aerobic exercise and 25% did resistance exercise. Motivation is a big barrier, especially when you start to feel weak halfway through a workout.",
-    did: [
-      "Researched every part of the concept, from recommended exercises to the resistance system and sensors.",
-      "Created the CAD for the housing block of the system.",
-      "Our mechanism uses back-voltage to sense how hard the user pulls the rope, then lowers the resistance as they tire so their muscles stay engaged.",
-      "Straps allow both arm and leg exercises, focused on the concentric (pulling) movements recommended for patients.",
-      "Movements act as controls in simple Roblox games. Lifting your right arm makes the character jump, for example. The levels are achievable, and playing can be social.",
-      "Planned next: bands that track heart rate and oxygen, with session data shared with the patient's physician."
+    story: [
+      "MedSprint gave us 24 hours to make an exercise tool that people with muscular dystrophy would actually want to use. Exercise helps manage the disease, but in a 2025 study of 830 people with neuromuscular conditions, only 33% did aerobic exercise and 25% did resistance exercise.",
+      "One of the most discouraging parts is feeling weak halfway through a workout, so we designed a rowing machine that adjusts as you tire. When you pull the rope, it turns a motor and creates a back-voltage. The system uses that to work out how hard you're pulling and sets the resistance to match. Straps let you use your arms or your legs.",
+      "It also connects to a laptop, so your movements control simple Roblox games. Lifting your right arm makes you jump, for example. We also planned bands to track heart rate and oxygen, so physicians could see how each session went.",
+      "I researched every part of the concept and made the CAD for the housing. We placed in the top 10."
     ],
-    facts: [
-      ["Time", "24 hours"],
-      ["Result", "Top 10"],
-      ["My part", "Research and housing CAD"]
-    ],
+    captions: ["The housing I modelled in CAD", "How pulling the rope controls the game"],
     video: "",
     links: [
     ]
@@ -359,21 +314,12 @@ const PROJECTS = [
     title: "Accessible scooper for client",
     org: "McMaster Course Project",
     role: "1P13 team project, subject matter expert",
-    summary: "A dog waste scooper for a wheelchair user with limited grip and wrist movement. A light sideways pull on a string cinches the bag closed, with no twisting or gripping.",
-    challenge: "",
-    did: [
-      "Came up with the final concept and built the first prototype from cardboard, yarn and pins.",
-      "Modelled the ring and connectors in Autodesk Inventor, then assembled the final product.",
-      "Made it compact with a folding, tension-string design inspired by a white cane.",
-      "Kept it hygienic: the bag cinches shut on its own, so the client never has to tie it.",
-      "Redesigned the connectors to attach outside the rods after thinner versions broke."
+    story: [
+      "Our client uses a wheelchair and has limited grip and wrist movement, so we made a dog waste scooper they can use without twisting or gripping. In our design, a light sideways pull on a string cinches the bag closed. They never have to tie it.",
+      "I came up with the final concept and built the first prototype out of cardboard, yarn and pins. Then I modelled the ring and connectors in Inventor and assembled the final product. The way it folds was inspired by a white cane, with a tension string.",
+      "Our thinner connectors kept breaking, so I redesigned them to attach outside the rods. The final version weighs 156 g, folds down to 30 cm, reaches about a metre and extends in about a second."
     ],
-    facts: [
-      ["Weight", "156 g"],
-      ["Folded length", "30 cm"],
-      ["Reach", "About 1 m"],
-      ["Time to extend", "About 1 second"]
-    ],
+    captions: ["Exploded drawing"],
     video: "",
     links: [
     ]
@@ -385,17 +331,12 @@ const PROJECTS = [
     title: "Sarcoma biomarker pipeline",
     org: "Qalam Health Solutions",
     role: "ML intern, June 2026 to present",
-    summary: "Qalam is a McGill-based startup building a probe that helps surgeons find tumour margins during bone cancer surgery. I work mainly on the machine learning team.",
-    challenge: "Sarcoma margins are very hard to image during surgery. Surgeons want to save as much healthy tissue as possible, but any tumour left behind can grow back. In a 2015 study of osteosarcoma, a common bone cancer, patients with tumour at the surgical margin had about eight times the risk of it returning in the same place.",
-    did: [
-      "Created the data pipeline for one of the probe's sensing modalities.",
-      "Conducted an extensive literature review of techniques, pipelines and common errors to look for in the data.",
-      "Worked back and forth with the technology's manufacturer to adjust settings and improve data acquisition.",
-      "Helped adjust the probe design, which needed a new 3D-printed tip.",
-      "Joined the research team working on systematic reviews."
+    story: [
+      "Qalam is a McGill-based startup making a probe that helps surgeons find the edges of a tumour during bone cancer surgery. Those margins are really hard to see, and they matter: in a 2015 study of osteosarcoma, patients with tumour at the margin had about eight times the risk of it returning in the same place.",
+      "I'm mostly on the machine learning team, where I created the pipeline for one of the probe's modalities. That took a lot of reading about techniques, other pipelines and the errors that show up in this kind of data. I also went back and forth with the manufacturer to adjust the settings and get better data.",
+      "It's a startup, so I've worn many other hats. I helped adjust the probe when it needed a new 3D-printed tip, and I'm part of the team working on systematic reviews."
     ],
-    facts: [
-    ],
+    captions: [""],
     video: "",
     links: [
       { text: "Visit Qalam Health", url: "https://www.qalamhealth.com/" }
@@ -408,16 +349,11 @@ const PROJECTS = [
     title: "Neonatal artificial placenta research",
     org: "Dr. Ravi Selvaganapathy's lab, McMaster",
     role: "Undergraduate researcher, working under Dr. Sojan",
-    summary: "A manufacturing process for a microfluidic dialysis device for newborns, part of the lab's larger project on an artificial lung and kidney system for pre-term babies.",
-    challenge: "",
-    did: [
-      "Operate a custom pneumatic printing system and use spin coating to create the channels.",
-      "Prepare chemical mixtures and membranes, and test their permeability.",
-      "Validate and characterize the results with several microscopy techniques.",
-      "Created CAD models of chips for testing flow and permeability."
+    story: [
+      "Dr. Selvaganapathy's lab is working on an artificial lung and kidney system for pre-term babies. I work under Dr. Sojan, creating a manufacturing process for the project's microfluidic dialysis device.",
+      "I make the channels with a custom pneumatic printing system and spin coating. I also mix the chemicals, make the membranes and test how permeable they are, then check the results with a few different microscopy techniques. To test flow, I design the chips in CAD."
     ],
-    facts: [
-    ],
+    captions: ["The pneumatic printing system", ""],
     video: "",
     links: [
     ]
@@ -429,21 +365,12 @@ const PROJECTS = [
     title: "Director of Quebec's first biotech Buildathon",
     org: "Nova Biotechnology McGill",
     role: "Lead organizer, February to September 2026",
-    summary: "Nova's first Buildathon, where students built with industry-grade EEGs from sponsor ANT Neuro and turned their ideas into mini-startups.",
-    challenge: "",
-    did: [
-      "Led the event from scratch as lead organizer, with a team of 10.",
-      "Managed $7,000 in sponsor funds and a prize pool worth $1,000.",
-      "Brought in guest speakers and eight judges, including investors who took an interest in some of the projects.",
-      "Gave teams hands-on technical experience and pushed them to develop products with real business plans.",
-      "Saw 15 teams demo working designs, some of them on me! Ideas included treating phantom limb pain and helping ALS patients express themselves through music."
+    story: [
+      "I was the lead organizer of NOVA's first Buildathon, and planning an event this size from scratch wasn't easy. I had a team of 10, $7,000 in sponsor funds and a $1,000 prize pool. ANT Neuro sponsored us with industry-grade EEGs, and we had over 70 attendees.",
+      "We didn't want it to stop at the technical side, so every team also had to turn their idea into a mini-startup with a product and a business plan. Eight judges came to see them, including investors who were interested in some of the projects.",
+      "By the end, 15 teams demoed their designs, sometimes on me! One was working on phantom limb pain, and another gave ALS patients more autonomy through music."
     ],
-    facts: [
-      ["Attendees", "Over 70"],
-      ["Teams", "15"],
-      ["Judges", "8"],
-      ["Prize pool", "$1,000"]
-    ],
+    captions: ["", ""],
     video: "",
     links: [
     ]
@@ -455,18 +382,12 @@ const PROJECTS = [
     title: "AI & Robotics facilitator",
     org: "Jetson Infinity",
     role: "March to July 2025",
-    summary: "The Jetson Robotics Capstone Challenge, where Hamilton high school students create their own robotics startups from scratch in two weeks.",
-    challenge: "",
-    did: [
-      "Guided students through the engineering design process, coding and AI, along with the financing and marketing behind a company.",
-      "Wrote Python scripts that connected Google Teachable Machine with cameras and other sensors.",
-      "Ran the classroom, gave hands-on support and tracked each team's progress.",
-      "Troubleshot and repaired the robots.",
-      "Represented Jetson at FIRST Robotics and other STEM events.",
-      "Students' projects ranged from a pill-sorting assistant to an arm that plays tic-tac-toe. I had no exposure to tech in high school, so introducing it to these classes meant a lot to me."
+    story: [
+      "I had no exposure to tech in high school, so getting to introduce it to classrooms across Hamilton meant a lot to me. In the Jetson Robotics Capstone Challenge, students have two weeks to create their own robotics startup, including the financing and marketing.",
+      "I guided them through the design process, the coding and the AI. I wrote Python scripts that connected Google Teachable Machine to cameras and other sensors, ran the classroom, and fixed the robots when they broke. I also represented Jetson at FIRST Robotics and other STEM events.",
+      "The projects students came up with ranged from a pill-sorting assistant to an arm that plays tic-tac-toe."
     ],
-    facts: [
-    ],
+    captions: [""],
     video: "",
     links: [
       { text: "See more here!", url: "https://www.youtube.com/watch?v=sGc7rDQ4Ev0&t=5s" }
@@ -479,19 +400,11 @@ const PROJECTS = [
     title: "Medical device sales trainee",
     org: "Gulf Medical",
     role: "Summer 2026, Jeddah",
-    summary: "Training at a company that brings new medical technologies to hospitals across the Gulf region.",
-    challenge: "",
-    did: [
-      "Learned from sales managers and clinical specialists, and joined them on hospital visits.",
-      "Saw how a medical device goes from the manufacturer into clinical practice."
+    story: [
+      "I spent part of the summer training at Gulf Medical in Jeddah, which brings new medical technology to hospitals in the Gulf region. I learned from sales managers and clinical specialists, went on hospital visits, and got to see how a device actually makes it into clinical practice.",
+      "A few that stood out to me were Origin by FluidAI Medical, the ZEISS KINEVO 900, Omnicell's automated dispensing cabinets and Accuray's CyberKnife."
     ],
-    factsTitle: "Technologies I learned about",
-    facts: [
-      ["FluidAI Medical", "Origin"],
-      ["ZEISS", "KINEVO 900"],
-      ["Omnicell", "Automated dispensing cabinets"],
-      ["Accuray", "CyberKnife"]
-    ],
+    captions: [""],
     video: "",
     links: [
       { text: "Visit Gulf Medical", url: "https://www.gulfmedical.com/?lang=en" }
@@ -625,43 +538,38 @@ function makeVideo(src, title) {
   v.title = `Video: ${title}`;
   return v;
 }
+/* The project after this one in the same carousel. */
+function after(i) {
+  const tab = PROJECTS.map((p, k) => k).filter(k => sectionOf(PROJECTS[k]) === sectionOf(PROJECTS[i]));
+  return tab[(tab.indexOf(i) + 1) % tab.length];
+}
 function fill(i) {
-  current = i; const p = PROJECTS[i]; paint(dlg, p);
-  const head = el("header"), names = el("div"), h = el("h3", "", p.title), close = el("button", "close", "Close");
-  h.id = "dt"; h.tabIndex = -1; close.onclick = shut;
-  names.append(h, el("p", "", p.org), el("p", "", p.role)); head.append(names, close);
-  const photos = el("div", "photos"), empty = el("div", "pic main");
-  standIn(empty, `${p.photo}-1`); photos.append(empty);
+  current = i; const p = PROJECTS[i], next = after(i); paint(dlg, p);
+  const close = el("button", "close", "Close"), title = el("div"), h = el("h3", "", p.title), cols = el("div", "cols"), figs = el("div", "figs"), story = el("div", "story"), foot = el("div", "foot"), on = el("button", "onward", `Next: ${PROJECTS[next].title}`);
+  close.onclick = shut; h.id = "dt"; h.tabIndex = -1; title.append(h);
+  p.story.forEach(t => story.append(el("p", "", t)));
+  if (p.links?.length) {
+    const row = el("p");
+    p.links.forEach(l => { const a = el("a", "", l.text); a.href = l.url; a.target = "_blank"; a.rel = "noopener"; row.append(a); });
+    story.append(row);
+  }
+  on.onclick = () => { fill(next); origin = null; dlg.scrollTop = 0; $("#dt").focus(); };
   (async () => {
     for (let n = 1; n <= 100; n++) {
-      const u = await findPhoto(p.photo, n);
-      if (!u || !photos.isConnected && n > 1) return;
-      const im = el("img"), shot = el("button", "shot"); im.src = u; im.alt = `${p.title}, photo ${n}`;
-      shot.append(im); shot.setAttribute("aria-label", `Enlarge photo ${n}`); shot.onclick = () => enlarge(u, im.alt);
-      if (n === 1) photos.replaceChildren(shot); else photos.append(shot);
+      const u = await findPhoto(p.photo, n), note = p.captions?.[n - 1], f = el("figure");
+      if (!u && n > 1) break;
+      if (u) {
+        const b = el("button"), im = el("img"); im.src = u; im.alt = note || `${p.title}, photo ${n}`;
+        b.setAttribute("aria-label", `Enlarge photo ${n}`); b.onclick = () => enlarge(u, im.alt); b.append(im); f.append(b);
+      } else { const box = el("div", "pic main"); standIn(box, `${p.photo}-1`); f.append(box); }
+      if (note) f.append(el("figcaption", "", note));
+      figs.append(f);
+      if (!u) break;
     }
+    if (p.video) { const f = el("figure"); f.append(makeVideo(p.video, p.title)); figs.append(f); }
   })();
-  const lead = el("div", "lead"), words = el("div", "words"), ul = el("ul");
-  if (p.summary) lead.append(el("p", "summary", p.summary));
-  if (p.challenge) words.append(el("h4", "", "The challenge"), el("p", "", p.challenge));
-  p.did.forEach(d => ul.append(el("li", "", d)));
-  if (p.did.length) words.append(el("h4", "", "What I did"), ul);
-  if (p.links?.length) {
-    const row = el("div", "project-links");
-    p.links.forEach(l => { const a = el("a", "", l.text); a.href = l.url; a.target = "_blank"; a.rel = "noopener"; row.append(a); });
-    words.append(row);
-  }
-  const body = el("div", "body"), side = el("div", "side"); side.append(photos);
-  if (p.facts?.length) {
-    const box = el("div", "facts"), dl = el("dl");
-    p.facts.forEach(([k, v]) => { const row = el("div"); row.append(el("dt", "", k), el("dd", "", v)); dl.append(row); });
-    box.append(el("h4", "", p.factsTitle || "Key details"), dl); side.append(box);
-  }
-  if (p.video) side.append(makeVideo(p.video, p.title));
-  body.append(lead, side, words);
-  const step = el("div", "step");
-  [["Previous project", -1], ["Next project", 1]].forEach(([t, d]) => { const b = el("button", "", t); b.onclick = () => { fill((current + d + N) % N); origin = null; dlg.scrollTop = 0; $("#dt").focus(); }; step.append(b); });
-  dlg.replaceChildren(head, body, step);
+  cols.append(figs, story); foot.append(on);
+  dlg.replaceChildren(close, title, el("p", "by", [p.org, p.role].filter(Boolean).join(". ")), cols, foot);
   setHash("#" + p.photo);
 }
 const zoom = $("#zoom");
