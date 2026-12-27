@@ -40,6 +40,8 @@ h1{font-size:clamp(1.75rem,5.4vw,4.25rem);line-height:.98;letter-spacing:-.035em
 /* ---------- Pictures and their stand-ins ---------- */
 .pic{position:relative;overflow:hidden;background:color-mix(in srgb,var(--label) 35%,#fff)}
 .pic svg,.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pic img.whole{object-fit:contain}
+.pic img.back{filter:blur(45px);transform:scale(1.5)}
 .pic .hint{position:absolute;left:.75rem;bottom:.75rem;background:#fff;color:var(--ink);font-size:.8125rem;line-height:1.3;padding:.35rem .6rem;border-radius:3px}
 
 /* ---------- Carousel ---------- */
@@ -53,7 +55,7 @@ h2{font-size:2rem;line-height:1.1;letter-spacing:-.02em;font-weight:750}
 .track li{flex:0 0 calc(min(460px,84vw) + 1.25rem);padding-right:1.25rem;scroll-snap-align:start}
 .slide{display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:0;border-radius:4px;overflow:hidden;background:#fff;color:var(--ink);text-align:left}
 .slide .pic{width:100%;aspect-ratio:16/9}
-.slide:hover .pic img,.slide:hover .pic svg{filter:saturate(1.25)}
+.slide:hover .pic img:not(.back),.slide:hover .pic svg{filter:saturate(1.25)}
 .label{display:block;background:var(--label);color:var(--on-label);padding:1rem 1.1rem 1.05rem;width:100%;flex:1}
 .label strong{display:block;font-size:1.25rem;line-height:1.15;letter-spacing:-.01em;font-weight:750;text-wrap:balance}
 .label span{display:block;margin-top:.4rem;font-size:.9375rem;line-height:1.35}
@@ -77,6 +79,9 @@ dialog header p{margin-top:.35rem}
 .body h4{margin:1.5rem 0 .5rem;font-size:1rem;font-weight:750}
 .body ul{padding-left:1.15rem}
 .body li+li{margin-top:.5rem}
+.project-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.5rem}
+.project-links a{background:var(--violet);color:#fff;text-decoration:none;font-weight:650;padding:.55rem 1rem;border-radius:4px}
+.project-links a:hover{background:var(--ink)}
 .step{display:flex;justify-content:space-between;gap:1rem;padding:0 1.5rem 1.5rem}
 .step button{padding:.6rem 1rem;font-weight:600}
 
@@ -153,9 +158,13 @@ footer p{font-size:1.1875rem}
            appear in order, uncropped, in one scrolling column.
    color : this project's colour. Use any hex code, e.g. "#a8dcc5".
            The text on it turns light or dark by itself so it stays readable.
-   crop  : how photo 1 fits its carousel card if the shape is different.
-           "center", "top", "bottom", "left" or "right" = the part to keep in view.
-           "none" = show the whole photo, with the project colour around it.
+   crop  : "none" = show the whole photo, with a soft blur filling any gap.
+           To fill the card and trim the photo instead, use the part to keep:
+           "center", "top", "bottom", "left" or "right".
+   links : buttons at the end of the project. Leave it empty for none.
+           Add one line per link between the [ and ], like this:
+             { text: "Watch the demo", url: "https://youtube.com/..." },
+             { text: "Read the report", url: "images/report.pdf" }
    To add a project, copy one { ... }, block, paste it, and change it.
    The order here is the order in the carousel.
    ===================================================================== */
@@ -163,7 +172,7 @@ const PROJECTS = [
   {
     photo: "marble-game",
     color: "#f7afc5",
-    crop: "right",
+    crop: "none",
     title: "MDL 1st Place - Marble balancing desk toy",
     org: "McMaster Designathon",
     role: "First place, team project",
@@ -172,12 +181,14 @@ const PROJECTS = [
       "Competed as a team to answer a design challenge in 24 hours.",
       "Designed and 3D printed a marble balancing game.",
       "Used a planetary gear system to tilt the inner frame on two axes."
+    ],
+    links: [
     ]
   },
   {
     photo: "anti-torsion-bars",
     color: "#f7afc5",
-    crop: "center",
+    crop: "none",
     title: "Front and rear anti-torsion bars",
     org: "McMaster Formula Electric",
     role: "Chassis and suspension design member, in progress",
@@ -185,12 +196,14 @@ const PROJECTS = [
     did: [
       "Designing and manufacturing both the front and rear bars.",
       "Running the vehicle dynamics calculations behind the design."
+    ],
+    links: [
     ]
   },
   {
     photo: "artificial-placenta",
     color: "#c9c0f3",
-    crop: "center",
+    crop: "none",
     title: "Neonatal artificial placenta",
     org: "Dr. Ravi's lab",
     role: "Undergraduate researcher, in progress",
@@ -198,12 +211,14 @@ const PROJECTS = [
     did: [
       "Working with a mechanical engineering PhD candidate on a hybrid manufacturing process for the platform.",
       "Making it with co-axial pneumatic polymer printing."
+    ],
+    links: [
     ]
   },
   {
     photo: "roll-hoop",
     color: "#f7afc5",
-    crop: "center",
+    crop: "none",
     title: "Pushbar and roll hoop mounting",
     org: "McMaster Formula Electric",
     role: "Chassis and suspension design member",
@@ -212,12 +227,14 @@ const PROJECTS = [
       "Helped redesign the pushbar around ergonomic concerns.",
       "Produced new designs to reduce the roll hoop height.",
       "Ran FEA on composite balsa wood hard-points to validate the roll hoop mounting design."
+    ],
+    links: [
     ]
   },
   {
     photo: "sarcoma-pipeline",
     color: "#c9c0f3",
-    crop: "center",
+    crop: "none",
     title: "Sarcoma biomarker pipeline",
     org: "Qalam Health Solutions",
     role: "ML intern, June 2026 to present",
@@ -226,12 +243,14 @@ const PROJECTS = [
       "Created and coded the pre-processing pipeline.",
       "Improving the design of the intraoperative probe.",
       "Supporting the literature review as a research assistant."
+    ],
+    links: [
     ]
   },
   {
     photo: "buildathon",
     color: "#f5d978",
-    crop: "center",
+    crop: "none",
     title: "Quebec's first biotech Buildathon",
     org: "Nova Biotechnology McGill",
     role: "Buildathon director, February to September 2026",
@@ -240,24 +259,28 @@ const PROJECTS = [
       "Led the organizing as director, with a team of 10.",
       "Managed $7,000 in sponsor funds.",
       "Brought in 10 industry professionals and partners."
+    ],
+    links: [
     ]
   },
   {
     photo: "kidney-segmentation",
     color: "#c9c0f3",
-    crop: "center",
+    crop: "none",
     title: "AI kidney segmentation",
     org: "University of Louisville",
     role: "Research volunteer",
     summary: "Training data for a non-invasive tool that classifies kidney stone types.",
     did: [
       "Manually segmented over 300 CT scans used to train the machine learning model."
+    ],
+    links: [
     ]
   },
   {
     photo: "robotics-challenge",
     color: "#f5d978",
-    crop: "center",
+    crop: "none",
     title: "High school robotics capstone",
     org: "Jetson Infinity",
     role: "AI and robotics facilitator, March to July 2025",
@@ -266,6 +289,8 @@ const PROJECTS = [
       "Led students through the challenge and worked with teachers to keep classes engaged.",
       "Operated and repaired the robotic arms.",
       "Taught Python fundamentals and business models."
+    ],
+    links: [
     ]
   }
 ];
@@ -274,15 +299,15 @@ const PROJECTS = [
    OTHER HIGHLIGHTS: the small pictures near the bottom.
    photo   : "squash" looks for a picture named squash in the images folder.
    caption : the line underneath.
-   crop    : the part to keep in view: "center", "top", "bottom", "left" or "right".
+   crop    : works the same way as for projects.
    ===================================================================== */
 const HIGHLIGHTS = [
-  { photo: "squash", caption: "McMaster squash team, Jesters competition", crop: "center" },
-  { photo: "debate", caption: "Second place, McMaster Engineering Competition debate", crop: "center" },
-  { photo: "scuba",  caption: "Open Water scuba diving licence", crop: "center" },
-  { photo: "egyptian-association", caption: "Founder and president, Egyptian Association at McGill", crop: "center" },
-  { photo: "piano",  caption: "ABRSM Grade 7 piano", crop: "center" },
-  { photo: "council", caption: "First-year council, McMaster", crop: "center" }
+  { photo: "squash", caption: "McMaster squash team, Jesters competition", crop: "none" },
+  { photo: "debate", caption: "Second place, McMaster Engineering Competition debate", crop: "none" },
+  { photo: "scuba",  caption: "Open Water scuba diving licence", crop: "none" },
+  { photo: "egyptian-association", caption: "Founder and president, Egyptian Association at McGill", crop: "none" },
+  { photo: "piano",  caption: "ABRSM Grade 7 piano", crop: "none" },
+  { photo: "council", caption: "First-year council, McMaster", crop: "none" }
 ];
 /* ================= End of the part you need to edit ================= */
 
@@ -313,6 +338,13 @@ function tissue(seedText) {
 function standIn(box, name) { box.innerHTML = tissue(name); box.append(el("span", "hint", `Add photo: ${name}`)); }
 function showPhoto(box, url, alt) { const i = el("img"); i.src = url; i.alt = alt; box.replaceChildren(i); }
 
+function showCover(box, url, crop = "none") {
+  showPhoto(box, url, "");
+  const photo = box.firstChild;
+  if (crop !== "none") { photo.style.objectPosition = crop; return; }
+  const back = photo.cloneNode(); back.className = "back"; photo.className = "whole"; box.prepend(back);
+}
+
 const portrait = $("[data-photo]");
 standIn(portrait, "portrait");
 find("portrait").then(u => u && showPhoto(portrait, u, portrait.dataset.alt));
@@ -326,7 +358,7 @@ document.querySelectorAll("[data-logo]").forEach(async box => {
 HIGHLIGHTS.forEach(h => {
   const li = el("li"), pic = el("div", "pic");
   standIn(pic, h.photo);
-  find(h.photo).then(u => { if (u) { showPhoto(pic, u, ""); pic.firstChild.style.objectPosition = h.crop || "center"; } });
+  find(h.photo).then(u => { if (u) showCover(pic, u, h.crop); });
   li.append(pic, el("p", "", h.caption)); $("#highlights").append(li);
 });
 
@@ -346,9 +378,7 @@ function addSet(real) {
     paint(b, p); standIn(pic, `${p.photo}-1`);
     find(`${p.photo}-1`).then(u => {
       if (!u) return;
-      showPhoto(pic, u, "");
-      if (p.crop === "none") { pic.firstChild.style.objectFit = "contain"; pic.style.background = p.color; }
-      else pic.firstChild.style.objectPosition = p.crop || "center";
+      showCover(pic, u, p.crop);
     });
     b.append(label, pic); b.setAttribute("aria-haspopup", "dialog");
     b.onclick = () => open(i, b);
@@ -402,6 +432,11 @@ function fill(i) {
   const words = el("div", "words"), ul = el("ul");
   p.did.forEach(d => ul.append(el("li", "", d)));
   words.append(el("p", "summary", p.summary), el("h4", "", "What I did"), ul);
+  if (p.links?.length) {
+    const row = el("div", "project-links");
+    p.links.forEach(l => { const a = el("a", "", l.text); a.href = l.url; a.target = "_blank"; a.rel = "noopener"; row.append(a); });
+    words.append(row);
+  }
   const body = el("div", "body"); body.append(photos, words);
   const step = el("div", "step");
   [["Previous project", -1], ["Next project", 1]].forEach(([t, d]) => { const b = el("button", "", t); b.onclick = () => { fill((current + d + N) % N); origin = null; dlg.scrollTop = 0; $("#dt").focus(); }; step.append(b); });
