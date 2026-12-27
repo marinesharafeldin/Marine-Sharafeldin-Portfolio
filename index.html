@@ -35,6 +35,8 @@ a{color:var(--violet)}
 /* ---------- Top: photo, blurb, logos ---------- */
 .hero{display:grid;grid-template-columns:200px 1fr 180px;grid-template-areas:"photo text logos";gap:1.5rem 3rem;padding-block:1.75rem 1.75rem}
 .portrait{grid-area:photo;aspect-ratio:4/5;border-radius:4px}
+/* On computers the photo is as tall as the text beside it, from your name to the Resume button. */
+@media (min-width:901px){.hero{grid-template-columns:clamp(200px,20vw,262px) 1fr 180px}.portrait{aspect-ratio:auto;align-self:stretch}}
 .intro{grid-area:text;align-self:center}
 h1{font-size:clamp(1.75rem,5.4vw,4.25rem);line-height:.98;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
 .degrees{display:block;margin-top:.55rem;font-size:clamp(1.05rem,1.9vw,1.5rem);line-height:1.2;letter-spacing:-.01em;font-weight:600;color:var(--violet)}
@@ -479,7 +481,7 @@ function legend(box, items) {
   });
 }
 const sectionOf = p => CATEGORIES[p.category].section;
-["projects", "experiences"].forEach(name => legend($("#legend-" + name), PROJECTS.filter(p => sectionOf(p) === name)));
+["projects", "experience"].forEach(name => legend($("#legend-" + name), PROJECTS.filter(p => sectionOf(p) === name)));
 HIGHLIGHTS.forEach(h => {
   const li = el("li"), pic = el("div", "pic");
   standIn(pic, h.photo);
