@@ -177,7 +177,7 @@ footer p{font-size:1.1875rem}
 </section>
 
 <section class="projects dark" aria-labelledby="ph">
-  <div class="wrap heading"><div><h2 id="ph">Projects</h2><p>Click one to see full project</p></div><ul class="legend" id="legend-projects"></ul></div>
+  <div class="wrap heading"><div><h2 id="ph">Projects</h2><p>Click to see full project</p></div><ul class="legend" id="legend-projects"></ul></div>
   <div class="wrap rail">
     <button class="arrow left" aria-label="Show earlier projects" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <ul class="track" id="projects"></ul>
@@ -186,7 +186,7 @@ footer p{font-size:1.1875rem}
 </section>
 
 <section class="projects dark" aria-labelledby="eh">
-  <div class="wrap heading"><div><h2 id="eh">Experience</h2><p>Click one to see more</p></div><ul class="legend" id="legend-experience"></ul></div>
+  <div class="wrap heading"><div><h2 id="eh">Experience</h2><p>Click to read more</p></div><ul class="legend" id="legend-experience"></ul></div>
   <div class="wrap rail">
     <button class="arrow left" aria-label="Show earlier experience" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <ul class="track" id="experience"></ul>
@@ -479,7 +479,7 @@ function legend(box, items) {
   });
 }
 const sectionOf = p => CATEGORIES[p.category].section;
-["projects", "experience"].forEach(name => legend($("#legend-" + name), PROJECTS.filter(p => sectionOf(p) === name)));
+["projects", "experiences"].forEach(name => legend($("#legend-" + name), PROJECTS.filter(p => sectionOf(p) === name)));
 HIGHLIGHTS.forEach(h => {
   const li = el("li"), pic = el("div", "pic");
   standIn(pic, h.photo);
