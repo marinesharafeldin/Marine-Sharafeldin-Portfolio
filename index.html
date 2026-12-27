@@ -50,9 +50,10 @@ h2{font-size:2rem;line-height:1.1;letter-spacing:-.02em;font-weight:750}
 .track{list-style:none;display:flex;margin-top:2rem;overflow-x:auto;scroll-snap-type:x proximity;
   --edge:max(1.5rem,(100vw - 1180px)/2);padding:.5rem 0;scroll-padding-inline:var(--edge);scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
-.track li{flex:0 0 calc(min(460px,84vw) + 1.25rem);padding-right:1.25rem;scroll-snap-align:start}
+/* Every photo is --h tall, and each card is as wide as its own photo. */
+.track li{--h:clamp(200px,24vw,310px);flex:0 0 calc(clamp(210px,var(--h)*var(--shape,1.5),88vw) + 1.25rem);padding-right:1.25rem;scroll-snap-align:start}
 .slide{display:flex;flex-direction:column;width:100%;height:100%;padding:0;border:0;border-radius:4px;overflow:hidden;background:#fff;color:var(--ink);text-align:left}
-.slide .pic{width:100%;aspect-ratio:16/9}
+.slide .pic{width:100%;height:var(--h);flex:none}
 .slide:hover .pic img,.slide:hover .pic svg{filter:saturate(1.25)}
 .label{display:block;background:var(--label);color:var(--on-label);padding:1rem 1.1rem 1.05rem;width:100%;flex:1}
 .label strong{display:block;font-size:1.25rem;line-height:1.15;letter-spacing:-.01em;font-weight:750;text-wrap:balance}
@@ -156,9 +157,6 @@ footer p{font-size:1.1875rem}
            appear in order, uncropped, in one scrolling column.
    color : this project's colour. Use any hex code, e.g. "#a8dcc5".
            The text on it turns light or dark by itself so it stays readable.
-   crop  : how photo 1 fits its carousel card if the shape is different.
-           "center", "top", "bottom", "left" or "right" = the part to keep in view.
-           "none" = show the whole photo, with the project colour around it.
    links : buttons at the end of the project. Leave it empty for none.
            Add one line per link between the [ and ], like this:
              { text: "Watch the demo", url: "https://youtube.com/..." },
@@ -170,23 +168,25 @@ const PROJECTS = [
   {
     photo: "marble-game",
     color: "#f7afc5",
-    crop: "right",
     title: "MDL 1st Place - Marble balancing desk toy",
     org: "McMaster Designathon",
-    role: "First place, team project",
-    summary: "A desk toy that helps office workers refocus, designed and built in 24 hours.",
+    role: "First place, team of four",
+    summary: "B-Balanced is a tilting marble maze for a quick, focused break at the office. Geared knobs make it precise to control without needing fine dexterity, so a wide range of ages can play.",
     did: [
-      "Competed as a team to answer a design challenge in 24 hours.",
-      "Designed and 3D printed a marble balancing game.",
-      "Used a planetary gear system to tilt the inner frame on two axes."
+      "Had 24 hours to design and prototype a tabletop game that helps with office burnout.",
+      "Designed it to get workers up from their desks and to build focus and hand-eye coordination. It's repeatable, and challenging without being addictive.",
+      "Made the maze tops swappable with magnets, so workers can trade them with each other, which adds a social element.",
+      "Built a 4:1 planetary gear set into each knob: four turns of the knob make one turn at the board, so big hand movements become small, controlled tilts.",
+      "Used a two-axis linkage, with one knob per axis, so the marble can roll in any direction.",
+      "Supported each knob on a bearing and made it large and ridged, so it turns smoothly and is easy to hold."
     ],
     links: [
+      { text: "View on Devpost", url: "https://devpost.com/software/b-balanced" }
     ]
   },
   {
     photo: "anti-torsion-bars",
     color: "#f7afc5",
-    crop: "center",
     title: "Front and rear anti-torsion bars",
     org: "McMaster Formula Electric",
     role: "Chassis and suspension design member, in progress",
@@ -201,7 +201,6 @@ const PROJECTS = [
   {
     photo: "artificial-placenta",
     color: "#c9c0f3",
-    crop: "center",
     title: "Neonatal artificial placenta research",
     org: "Dr. Ravi's lab",
     role: "Undergraduate researcher",
@@ -216,7 +215,6 @@ const PROJECTS = [
   {
     photo: "roll-hoop",
     color: "#f7afc5",
-    crop: "center",
     title: "Pushbar and roll hoop mounting",
     org: "McMaster Formula Electric",
     role: "Chassis and suspension design member",
@@ -232,7 +230,6 @@ const PROJECTS = [
   {
     photo: "sarcoma-pipeline",
     color: "#c9c0f3",
-    crop: "center",
     title: "Sarcoma biomarker pipeline",
     org: "Qalam Health Solutions",
     role: "ML intern, June 2026 to present",
@@ -248,7 +245,6 @@ const PROJECTS = [
   {
     photo: "buildathon",
     color: "#f5d978",
-    crop: "center",
     title: "Quebec's first biotech Buildathon",
     org: "Nova Biotechnology McGill",
     role: "Buildathon director, February to September 2026",
@@ -264,13 +260,17 @@ const PROJECTS = [
   {
     photo: "P3",
     color: "#c9c0f3",
-    crop: "center",
     title: "Accessible scooper for client",
     org: "McMaster Course Project",
-    role: "Research volunteer",
-    summary: "",
+    role: "1P13 team project, subject matter expert",
+    summary: "A dog waste scooper for a wheelchair user with limited grip and wrist movement. A light sideways pull on a string cinches the bag closed, with no twisting or gripping.",
     did: [
-      ""
+      "Came up with the final concept and built the first prototype from cardboard, yarn and pins.",
+      "Modelled the ring and connectors in Autodesk Inventor, then assembled the final product.",
+      "Made it compact with a folding, tension-string design inspired by a white cane.",
+      "Kept it hygienic: the bag cinches shut on its own, so the client never has to tie it.",
+      "Redesigned the connectors to attach outside the rods after thinner versions broke.",
+      "Result: 156 g, 30 cm long when folded, about 1 m of reach, and extends in about a second."
     ],
     links: [
     ]
@@ -278,7 +278,6 @@ const PROJECTS = [
   {
     photo: "robotics-challenge",
     color: "#f5d978",
-    crop: "center",
     title: "High school robotics capstone",
     org: "Jetson Infinity",
     role: "AI and robotics facilitator, March to July 2025",
@@ -305,7 +304,7 @@ const HIGHLIGHTS = [
   { photo: "scuba",  caption: "Open Water scuba diving licence", crop: "center" },
   { photo: "egyptian-association", caption: "Founder and president, Egyptian Association at McGill", crop: "center" },
   { photo: "piano",  caption: "ABRSM Grade 7 piano", crop: "center" },
-  { photo: "AI Kidney stone research volunteer", caption: "Training data for a non-invasive method to classify kidney stone types." }
+  { photo: "kidney", caption: "AI kidney stone research volunteer, University of Louisville", crop: "center" }
 ];
 /* ================= End of the part you need to edit ================= */
 
@@ -370,8 +369,7 @@ function addSet(real) {
     find(`${p.photo}-1`).then(u => {
       if (!u) return;
       showPhoto(pic, u, "");
-      if (p.crop === "none") { pic.firstChild.style.objectFit = "contain"; pic.style.background = p.color; }
-      else pic.firstChild.style.objectPosition = p.crop || "center";
+      if (real) pic.firstChild.decode().catch(() => {}).then(() => reshape(i, pic.firstChild));
     });
     b.append(label, pic); b.setAttribute("aria-haspopup", "dialog");
     b.onclick = () => open(i, b);
@@ -380,29 +378,44 @@ function addSet(real) {
   });
 }
 addSet(false); addSet(true); addSet(false);
-const cardWidth = () => track.children[1].getBoundingClientRect().left - track.children[0].getBoundingClientRect().left;
+const leftOf = n => track.children[n].getBoundingClientRect().left - track.children[0].getBoundingClientRect().left;
+const setWidth = () => leftOf(N);
 const edge = () => parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
-while (track.scrollWidth < cardWidth() * N * 2 + innerWidth * 2) addSet(false);
+const fillTrack = () => { while (track.scrollWidth < setWidth() * 2 + innerWidth * 2) addSet(false); };
 /* Slips back by exactly one full list when needed. The view is identical, so it can't be seen. */
 function wrapAround() {
-  const set = cardWidth() * N, start = set - edge();
+  const set = setWidth(), start = set - edge();
   if (track.scrollLeft >= start + set - 2) track.scrollLeft -= set;
   else if (track.scrollLeft < start - 2) track.scrollLeft += set;
 }
-const toCard = (n, behavior) => track.scrollTo({ left: n * cardWidth() - edge(), behavior });
+const toCard = (n, behavior) => track.scrollTo({ left: leftOf(n) - edge(), behavior });
+function nearest() {
+  const x = track.scrollLeft + edge(); let best = 0;
+  for (let n = 1; n < track.children.length; n++) if (Math.abs(leftOf(n) - x) < Math.abs(leftOf(best) - x)) best = n;
+  return best;
+}
+/* Once a photo loads, gives every copy of its card the photo's own shape. */
+const shapes = [];
+function reshape(i, photo) {
+  const here = nearest();
+  shapes[i] = photo.naturalWidth / photo.naturalHeight || 1.5;
+  applyShapes(); fillTrack(); applyShapes(); toCard(here, "instant");
+}
+function applyShapes() { [...track.children].forEach((li, n) => { if (shapes[n % N]) li.style.setProperty("--shape", shapes[n % N]); }); }
+fillTrack();
 toCard(N, "instant");
 let restUntil = 0, settle;
 const rest = ms => { restUntil = Date.now() + ms; };
 ["pointerdown", "touchmove", "wheel"].forEach(e => track.addEventListener(e, () => rest(2500), { passive: true }));
 track.addEventListener("focusin", () => { if (track.querySelector(":focus-visible")) rest(8000); });
 track.addEventListener("scroll", () => { clearTimeout(settle); settle = setTimeout(wrapAround, 160); }, { passive: true });
-addEventListener("resize", () => { if (!dlg.open) toCard(N, "instant"); });
+addEventListener("resize", () => { fillTrack(); applyShapes(); if (!dlg.open) toCard(N, "instant"); });
 /* Moves along by itself, waiting while someone points at or touches a project. */
 setInterval(() => {
   if (calm.matches || dlg.open || document.hidden || Date.now() < restUntil) return;
   if (matchMedia("(hover:hover)").matches && track.matches(":hover")) return;
   wrapAround();
-  toCard(Math.round((track.scrollLeft + edge()) / cardWidth()) + 1, "smooth");
+  toCard(nearest() + 1, "smooth");
 }, SECONDS_PER_PROJECT * 1000);
 
 /* Expanded project */
