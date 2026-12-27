@@ -68,9 +68,9 @@ h2{font-size:2rem;line-height:1.1;letter-spacing:-.02em;font-weight:750}
 .arrow:disabled{opacity:0;visibility:hidden}
 .arrow:hover{background:#fce99a}
 /* The right arrow pulses twice, rests 5 seconds, and repeats while there is more to see. */
-.arrow.right:not(:disabled){animation:flash 7s ease-in-out infinite}
+.arrow.right:not(:disabled){animation:flash 6s ease-in-out infinite}
 .arrow.right:hover{animation:none}
-@keyframes flash{0%,14.3%,28.6%,100%{background:#fff;box-shadow:0 3px 12px rgb(0 0 0/.4),0 0 0 0 rgb(252 233 154/.75)}7.15%,21.45%{background:#fce99a;box-shadow:0 3px 12px rgb(0 0 0/.4),0 0 0 .55rem rgb(252 233 154/.28)}}
+@keyframes flash{0%,16.7%,33.3%,100%{background:#fff;box-shadow:0 3px 12px rgb(0 0 0/.4),0 0 0 0 rgb(252 233 154/.75)}8.3%,25%{background:#fce99a;box-shadow:0 3px 12px rgb(0 0 0/.4),0 0 0 .55rem rgb(252 233 154/.28)}}
 
 .slide{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;border-radius:4px}
 .slide .pic{display:block;width:100%;aspect-ratio:16/9;border-radius:4px}
@@ -395,9 +395,9 @@ const PROJECTS = [
 const HIGHLIGHTS = [
   { photo: "squash", category: "activities", caption: "McMaster squash team, Jesters competition", crop: "center" },
   { photo: "debate", category: "engineering", caption: "Second place, McMaster Engineering Competition debate", crop: "center" },
-  { photo: "scuba",  category: "activities", caption: "Open Water scuba diving licence", crop: "center" },
   { photo: "esa", category: "leadership", caption: "Founder and president, Egyptian Association at McGill", crop: "center" },
   { photo: "msf", category: "leadership", caption: "VP Events, Friends of MSF", crop: "center" },
+  { photo: "scuba",  category: "activities", caption: "Open Water scuba diving licence", crop: "center" },
   { photo: "kidney-stone", category: "work", caption: "AI kidney stone research volunteer, University of Louisville", crop: "center" }
 ];
 /* ================= End of the part you need to edit ================= */
