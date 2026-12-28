@@ -115,6 +115,11 @@ dialog::backdrop{background:color-mix(in srgb,var(--ink) 80%,transparent)}
 .figs:has(figure:nth-child(3)) figure:not(:first-child) img{aspect-ratio:1;object-fit:cover}
 .figs:has(figure:nth-child(3)) figure:not(:first-child):before{width:60px;margin-left:-30px;height:20px;top:-10px}
 .figs:has(figure:nth-child(3)) figure:not(:first-child) figcaption{font-size:.9375rem}
+/* Exactly four photos: an even 2x2 grid */
+.figs:has(figure:nth-child(4):last-child) figure:nth-child(n){grid-column:auto}
+.figs:has(figure:nth-child(4):last-child) figure:nth-child(n) img,.brief .figs:has(figure:nth-child(4):last-child) figure:nth-child(n) img{aspect-ratio:1;object-fit:cover}
+.figs:has(figure:nth-child(4):last-child) figure:nth-child(n):before{width:60px;margin-left:-30px;height:20px;top:-10px}
+.figs:has(figure:nth-child(4):last-child) figure:nth-child(n) figcaption{font-size:.9375rem}
 .figs figure{position:relative;margin:0;background:#fff;padding:.55rem .55rem .5rem;box-shadow:0 3px 10px rgb(27 39 64/.22);transform:rotate(-1.3deg)}
 .figs figure:nth-child(even){transform:rotate(1.1deg)}
 .figs figure:before{content:"";position:absolute;z-index:1;top:-13px;left:50%;width:92px;height:25px;margin-left:-46px;background:rgb(244 226 158/.85);transform:rotate(-2deg);box-shadow:0 1px 2px rgb(0 0 0/.14)}
@@ -335,7 +340,7 @@ const PROJECTS = [
       "To make it precise to control, we built a 4:1 planetary gear set into each knob. Four turns of the knob make one turn at the board, so big hand movements become small, controlled tilts. Each knob controls one axis of a two-axis linkage, so the marble can roll in any direction.",
       "The knobs sit on bearings and are large and ridged, so they turn smoothly and don't need fine dexterity. The maze tops are magnetic, so you can swap them and trade with people you work with."
     ],
-    captions: ["The final design", "1st place prize", "The planetary gear set"],
+    captions: ["The final design", "1st place prize", "The planetary gear set", "3D printed prototype"],
     video: "",
     links: [
       { text: "View on Devpost", url: "https://devpost.com/software/b-balanced" }
