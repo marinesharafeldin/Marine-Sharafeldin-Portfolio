@@ -7,6 +7,7 @@
 <meta name="description" content="Projects by Marine Sharafeldin, a mechanical engineering student at McMaster with a physiology degree from McGill.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/schibsted-grotesk@5/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/shantell-sans@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/doto@5/index.css">
 <style>
 /* ---------- SITE COLOURS (each project's own colour is set in the project list further down) ---------- */
 :root{
@@ -75,6 +76,8 @@ h2{font-size:2rem;line-height:1.1;letter-spacing:-.02em;font-weight:750}
 @keyframes flash{0%,16.7%,33.3%,100%{background:#fff;box-shadow:0 3px 12px rgb(0 0 0/.4),0 0 0 0 rgb(252 233 154/.75)}8.3%,25%{background:#fce99a;box-shadow:0 3px 12px rgb(0 0 0/.4),0 0 0 .55rem rgb(252 233 154/.28)}}
 
 .slide{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;border-radius:4px}
+/* Ribbon across the top right corner of a card */
+.sash{position:absolute;top:1.45rem;right:-2.6rem;width:11rem;transform:rotate(38deg);background:var(--label);color:var(--ink);text-align:center;font-weight:700;font-size:.875rem;line-height:1;padding:.42rem 0;box-shadow:0 2px 5px rgb(0 0 0/.25)}
 /* The border is the category colour. Change 3px to make it thinner or thicker. */
 .slide .pic{display:block;width:100%;aspect-ratio:16/9;border:3px solid var(--label);border-radius:6px}
 .label{display:flex;gap:.6rem;margin-top:.85rem}
@@ -134,6 +137,16 @@ dialog::backdrop{background:color-mix(in srgb,var(--ink) 80%,transparent)}
 .highlights .hint{left:.4rem;bottom:.4rem;right:auto;max-width:calc(100% - .8rem);font-size:.6875rem;padding:.25rem .45rem}
 .highlights p{margin-top:.6rem;font-size:.875rem;line-height:1.35}
 
+/* ---------- Skills: the black scrolling sign ---------- */
+.sign{background:#0c0c0d;color:#fff4dc;overflow:hidden;white-space:nowrap;padding-block:.8rem;font:800 clamp(1.25rem,1.9vw,1.6rem)/1.3 "Doto Variable",monospace}
+.sign:focus-visible{outline-offset:-4px}
+.belt{display:flex;width:max-content;animation:belt var(--time,60s) linear infinite}
+.sign:hover .belt,.sign:focus-visible .belt,.sign.still .belt{animation-play-state:paused}
+.belt ul{list-style:none;margin:0;padding:0;display:flex}
+.belt li{padding-right:3rem}
+@keyframes belt{to{transform:translateX(calc(-1*var(--one)))}}
+@media (prefers-reduced-motion:reduce){.belt{animation:none;width:auto}.belt ul{flex-wrap:wrap;padding-inline:1.5rem}.belt ul[aria-hidden]{display:none}.belt li{white-space:normal}}
+
 footer{padding-block:2.5rem 3rem;display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem}
 .cat{height:64px;width:auto}
 footer p{font-size:1.1875rem}
@@ -164,7 +177,7 @@ footer p{font-size:1.1875rem}
   <div class="pic portrait" data-photo="portrait" data-alt="Marine Sharafeldin"></div>
   <div class="intro">
     <h1>Marine Sharafeldin <span class="degrees">BSc ’25, BEng ’28</span></h1>
-    <p class="blurb">Mechanical engineering student with a bachelor's in physiology. Passionate about making a direct impact through my work, whether it's designing race car suspension or teaching high school robotics. Always looking for&nbsp;the&nbsp;next&nbsp;chapter.</p>
+    <p class="blurb">Mechanical engineering student with a bachelor's in physiology. Currently part of the McMaster Formula Electric suspension team, with experience in medical device research, robotics, and leadership. Love the problem-solving process to bring ideas from concept&nbsp;to&nbsp;prototype.</p>
     <div class="links">
       <a class="resume" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
       <a href="https://linkedin.com/in/marinesharafeldin" target="_blank" rel="noopener">LinkedIn</a>
@@ -176,6 +189,8 @@ footer p{font-size:1.1875rem}
     <div class="logo" data-logo="mcgill" data-alt="McGill University"></div>
   </div>
 </section>
+
+<section class="sign" id="skills" aria-label="Skills" tabindex="0"><div class="belt"></div></section>
 
 <section class="projects dark" aria-labelledby="ph">
   <div class="wrap heading"><div><h2 id="ph">Projects</h2><p>Click to see full project</p></div><ul class="legend" id="legend-projects"></ul></div>
@@ -218,6 +233,7 @@ footer p{font-size:1.1875rem}
            work and leadership go under Experience. Change names and colours in CATEGORIES just below.
    crop  : the part of photo 1 to keep in view on the project card:
            "center", "top", "bottom", "left" or "right". Cards are 16:9.
+   sash  : optional ribbon across the corner of the card. Delete the line to remove it.
    story : the write-up. Each line in quotes is one paragraph.
    captions : the handwritten note under each photo, in order. Use "" for no note.
    video : plays after the photos when the project opens. Leave it "" for none.
@@ -243,6 +259,7 @@ const PROJECTS = [
     category: "formula",
     crop: "center",
     title: "Front anti-torsion bar",
+    sash: "In progress",
     org: "McMaster Formula Electric",
     role: "Chassis and suspension design member, in progress",
     story: [
@@ -414,6 +431,15 @@ const PROJECTS = [
   }
 ];
 
+/* ==================== YOUR SKILLS ====================
+   The black scrolling sign, in this order. */
+const SKILLS = [
+  "SolidWorks", "Inventor", "ANSYS", "FEA", "Technical drawings",
+  "Machining", "3D printing", "Prototyping", "Microfluidic fabrication",
+  "Python", "MATLAB"
+];
+const SIGN_SPEED = 55; /* higher is faster */
+
 /* =====================================================================
    OTHER HIGHLIGHTS: the small pictures near the bottom.
    photo   : "squash" looks for a picture named squash in the images folder.
@@ -502,8 +528,8 @@ function makeCard(i) {
   const p = PROJECTS[i], li = el("li"), b = el("button", "slide"), label = el("span", "label"), pic = el("span", "pic"), text = el("span");
   text.append(el("strong", "", p.title), el("span", "org", p.org));
   label.append(dot(colorOf(p)), text);
-  paint(b, p); standIn(pic, `${p.photo}-1`);
-  findPhoto(p.photo, 1).then(u => { if (u) { showPhoto(pic, u, ""); pic.firstChild.style.objectPosition = p.crop || "center"; } });
+  paint(b, p); standIn(pic, `${p.photo}-1`); if (p.sash) pic.append(el("span", "sash", p.sash));
+  findPhoto(p.photo, 1).then(u => { if (u) { showPhoto(pic, u, ""); pic.firstChild.style.objectPosition = p.crop || "center"; if (p.sash) pic.append(el("span", "sash", p.sash)); } });
   b.append(pic, label); b.setAttribute("aria-haspopup", "dialog");
   b.onclick = () => open(i, b);
   li.append(b);
@@ -527,6 +553,19 @@ function carousel(name) {
   track.addEventListener("scroll", update, { passive: true }); addEventListener("resize", update);
   update();
 }
+/* Skills sign: copies of the list follow each other, so it never jumps. Hover or tap to pause. */
+const sign = $("#skills"), belt = sign.firstElementChild;
+function fillSign() {
+  const list = el("ul");
+  SKILLS.forEach(t => list.append(el("li", "", t)));
+  belt.replaceChildren(list);
+  const one = list.getBoundingClientRect().width;
+  for (let n = Math.ceil(innerWidth / one); n > 0; n--) { const copy = list.cloneNode(true); copy.setAttribute("aria-hidden", "true"); belt.append(copy); }
+  belt.style.setProperty("--one", one + "px"); belt.style.setProperty("--time", one / SIGN_SPEED + "s");
+}
+fillSign(); document.fonts?.ready.then(fillSign);
+let signWidth = innerWidth; addEventListener("resize", () => { if (innerWidth !== signWidth) { signWidth = innerWidth; fillSign(); } });
+sign.onclick = () => { if (matchMedia("(hover:none)").matches) sign.classList.toggle("still"); };
 carousel("projects");
 carousel("experience");
 
