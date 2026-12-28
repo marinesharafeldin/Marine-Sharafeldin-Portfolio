@@ -94,29 +94,40 @@ h2{font-size:2rem;line-height:1.1;letter-spacing:-.02em;font-weight:750}
 /* ---------- Expanded project: a page from a notebook ---------- */
 dialog{border:0;padding:0;color:var(--ink)}
 dialog::backdrop{background:color-mix(in srgb,var(--ink) 80%,transparent)}
-#dlg{width:min(1040px,100vw - 2rem);max-width:none;max-height:calc(100dvh - 2rem);overflow:auto;overscroll-behavior:contain;padding:2.4rem 2.8rem 2rem 4.6rem;border-radius:3px;
+#dlg{width:min(980px,100vw - 2rem);max-width:none;max-height:calc(100dvh - 2rem);overflow:auto;overscroll-behavior:contain;padding:2.4rem 2.8rem 2rem 4.6rem;border-radius:3px;
   background-color:#fbfdfe;background-image:linear-gradient(90deg,transparent 3.2rem,#e79a9a 3.2rem,#e79a9a calc(3.2rem + 2px),transparent calc(3.2rem + 2px)),linear-gradient(#d5e3ed 1px,transparent 1px),linear-gradient(90deg,#d5e3ed 1px,transparent 1px);background-size:100% 100%,24px 24px,24px 24px;background-attachment:local}
 .close{float:right;margin-left:1rem;padding:.3rem 0;background:none;border:0;font-weight:650;text-decoration:underline;text-underline-offset:.2em}
 #dlg h3{display:inline;font:700 clamp(1.6rem,3.6vw,2.3rem)/1.35 "Shantell Sans Variable",cursive;letter-spacing:-.01em;padding:0 .25em 0 .1em;
   background:linear-gradient(transparent 52%,color-mix(in srgb,var(--label) 75%,transparent) 52%,color-mix(in srgb,var(--label) 75%,transparent) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 #dlg h3:focus-visible{outline:0}
 .by{margin-top:.5rem;font:400 1.0625rem/1.5 "Shantell Sans Variable",cursive;color:#3d4c66}
-.cols{display:grid;grid-template-columns:350px minmax(0,1fr);gap:2.6rem;margin-top:1.8rem;align-items:start}
-.figs{display:grid;gap:1.7rem}
-.figs figure{position:relative;margin:0;background:#fff;padding:.55rem .55rem .5rem;box-shadow:0 3px 10px rgb(27 39 64/.22);transform:rotate(-1.3deg)}
-.figs figure:nth-child(even){transform:rotate(1.1deg);margin-left:1.4rem}
-.figs figure:before{content:"";position:absolute;z-index:1;top:-13px;left:50%;width:92px;height:25px;margin-left:-46px;background:rgb(244 226 158/.85);transform:rotate(-2deg);box-shadow:0 1px 2px rgb(0 0 0/.14)}
-/* Three or more photos: the first one is big, the rest go two per row. */
-.figs:has(figure:nth-child(3)){grid-template-columns:1fr 1fr;gap:1.7rem 1rem}
+/* Photos on the left, writing on the right */
+.cols{display:grid;grid-template-columns:minmax(0,min(350px,41%)) minmax(0,1fr);gap:0 clamp(1.1rem,3vw,2.4rem);margin-top:1.7rem;align-items:start}
+.figs{display:grid;gap:1.6rem 1rem}
+/* Projects with a summary: photos and summary on top, and the story always starts underneath them */
+.brief{align-items:center}
+.brief .story{grid-column:1/-1;margin-top:1.9rem;padding-top:1.5rem;border-top:2px solid #b8322b}
+.brief:has(figure:nth-child(2)){grid-template-columns:minmax(0,min(320px,40%)) minmax(0,1fr)}
+.brief .figs:has(figure:nth-child(2)) figure:first-child img{aspect-ratio:3/2;object-fit:cover}
+/* Three photos: one big, two small under it */
+.figs:has(figure:nth-child(3)){grid-template-columns:1fr 1fr}
 .figs:has(figure:nth-child(3)) figure:first-child{grid-column:1/-1}
-.figs:has(figure:nth-child(3)) figure:not(:first-child){margin-left:0}
 .figs:has(figure:nth-child(3)) figure:not(:first-child) img{aspect-ratio:1;object-fit:cover}
-.figs:has(figure:nth-child(3)) figure:not(:first-child):before{width:64px;margin-left:-32px;height:21px;top:-11px}
+.figs:has(figure:nth-child(3)) figure:not(:first-child):before{width:60px;margin-left:-30px;height:20px;top:-10px}
+.figs:has(figure:nth-child(3)) figure:not(:first-child) figcaption{font-size:.9375rem}
+.figs figure{position:relative;margin:0;background:#fff;padding:.55rem .55rem .5rem;box-shadow:0 3px 10px rgb(27 39 64/.22);transform:rotate(-1.3deg)}
+.figs figure:nth-child(even){transform:rotate(1.1deg)}
+.figs figure:before{content:"";position:absolute;z-index:1;top:-13px;left:50%;width:92px;height:25px;margin-left:-46px;background:rgb(244 226 158/.85);transform:rotate(-2deg);box-shadow:0 1px 2px rgb(0 0 0/.14)}
 .figs figure button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .figs img{display:block;width:100%;height:auto}.figs .main{aspect-ratio:16/9}
 .figs figcaption{font:600 1.0625rem/1.25 "Shantell Sans Variable",cursive;color:#b8322b;text-align:center;padding:.5rem .3rem .15rem}
 .figs video,.figs iframe{display:block;width:100%;border:0;background:#000}.figs iframe{aspect-ratio:16/9}
-.story{line-height:1.6}.story p{text-wrap:pretty}.story p+p{margin-top:1.05em}.story a{font-weight:650;margin-right:1.25rem}
+/* Quick summary */
+.quick{margin:0;display:grid;gap:1.1rem;font-size:1.125rem}
+.quick div{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:1rem;align-items:baseline}
+.quick dt{min-width:6.7rem;white-space:nowrap;font:700 1.125rem/1.35 "Shantell Sans Variable",cursive;color:#b8322b}
+.quick dd{margin:0;font-weight:600;line-height:1.45;text-wrap:pretty}
+.story{font-size:1.09375rem;line-height:1.62}.story p{text-wrap:pretty}.story p+p{margin-top:1.05em}.story a{font-weight:650;margin-right:1.25rem}
 .foot{margin-top:1.8rem;text-align:right}
 .onward{background:none;border:0;padding:0;font:600 1.125rem/1.3 "Shantell Sans Variable",cursive;color:#b8322b;text-decoration:underline;text-underline-offset:.2em}
 .onward:hover,.close:hover{text-decoration-thickness:3px}
@@ -137,14 +148,20 @@ dialog::backdrop{background:color-mix(in srgb,var(--ink) 80%,transparent)}
 .highlights .hint{left:.4rem;bottom:.4rem;right:auto;max-width:calc(100% - .8rem);font-size:.6875rem;padding:.25rem .45rem}
 .highlights p{margin-top:.6rem;font-size:.875rem;line-height:1.35}
 
-/* ---------- Skills: the black scrolling sign ---------- */
-.sign{background:#0c0c0d;color:#fff4dc;overflow:hidden;white-space:nowrap;padding-block:.8rem;font:800 clamp(1.25rem,1.9vw,1.6rem)/1.3 "Doto Variable",monospace}
+/* ---------- Skills: the scrolling screen ---------- */
+.sign{position:relative;background-color:#060607;background-image:radial-gradient(circle,#26282c 1px,transparent 1.4px);background-size:5px 5px;color:#fff;overflow:hidden;white-space:nowrap;padding-block:1rem;
+  border-block:7px solid #26282d;border-top-color:#3a3d43;box-shadow:inset 0 0 0 1px #000,inset 0 6px 16px #000,inset 0 -6px 16px #000;
+  font:900 clamp(1.3rem,2vw,1.7rem)/1.3 "Doto Variable",monospace;text-shadow:0 0 5px rgb(205 228 255/.75),0 0 16px rgb(140 190 255/.5)}
+/* Darker edges and a faint reflection, like glass over a screen */
+.sign:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgb(255 255 255/.1),rgb(255 255 255/.03) 42%,transparent 43%),linear-gradient(90deg,#060607,transparent 7%,transparent 93%,#060607)}
 .sign:focus-visible{outline-offset:-4px}
 .belt{display:flex;width:max-content;animation:belt var(--time,60s) linear infinite}
 .sign:hover .belt,.sign:focus-visible .belt,.sign.still .belt{animation-play-state:paused}
 .belt ul{list-style:none;margin:0;padding:0;display:flex}
 .belt li{padding-right:3rem}
 @keyframes belt{to{transform:translateX(calc(-1*var(--one)))}}
+/* Phones: small photos first, then the writing */
+@media (max-width:560px){.cols,.brief:has(figure:nth-child(2)){grid-template-columns:minmax(0,1fr);gap:1.4rem}.cols .figs{width:min(240px,100%)}.brief .story{margin-top:0}}
 @media (prefers-reduced-motion:reduce){.belt{animation:none;width:auto}.belt ul{flex-wrap:wrap;padding-inline:1.5rem}.belt ul[aria-hidden]{display:none}.belt li{white-space:normal}}
 
 footer{padding-block:2.5rem 3rem;display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem}
@@ -157,7 +174,7 @@ footer p{font-size:1.1875rem}
   .hero{grid-template-columns:clamp(104px,26vw,200px) 1fr;grid-template-areas:"photo text" "logos logos";gap:1rem clamp(1rem,3.5vw,2rem);padding-block:1.25rem 2.5rem}
   .logos{flex-direction:row;align-items:center;gap:2rem;margin-top:.75rem}.logo{flex:0 1 180px}
   #dlg{padding:1.3rem 1.1rem 1.3rem 2.1rem;background-image:linear-gradient(90deg,transparent 1.2rem,#e79a9a 1.2rem,#e79a9a calc(1.2rem + 2px),transparent calc(1.2rem + 2px)),linear-gradient(#d5e3ed 1px,transparent 1px),linear-gradient(90deg,#d5e3ed 1px,transparent 1px)}
-  .cols{grid-template-columns:minmax(0,1fr);gap:1.6rem}.figs figure:nth-child(even){margin-left:0}
+  .quick{font-size:1.0625rem;gap:.8rem}.quick div{grid-template-columns:1fr;gap:.1rem}.figs figcaption{font-size:.9375rem}
 }
 @media (max-width:560px){
   .arrow{width:2.35rem;height:2.35rem;margin-top:-1.175rem}.arrow.left{left:-.7rem}.arrow.right{right:-.7rem}
@@ -234,7 +251,8 @@ footer p{font-size:1.1875rem}
    crop  : the part of photo 1 to keep in view on the project card:
            "center", "top", "bottom", "left" or "right". Cards are 16:9.
    sash  : optional ribbon across the corner of the card. Delete the line to remove it.
-   story : the write-up. Each line in quotes is one paragraph.
+   quick : optional short summary beside the photos, one ["Label", "Text"] per line.
+   story : the longer write-up under it. Each line in quotes is one paragraph.
    captions : the handwritten note under each photo, in order. Use "" for no note.
    video : plays after the photos when the project opens. Leave it "" for none.
            Use a YouTube link, or a file you uploaded: "images/marble-game.mp4"
@@ -262,6 +280,11 @@ const PROJECTS = [
     sash: "In progress",
     org: "McMaster Formula Electric",
     role: "Chassis and suspension design member, in progress",
+    quick: [
+      ["Problem", "The car had no front anti-torsion bar, and last year's suspension was very hard to adjust."],
+      ["Solution", "A light, adjustable bar under the chassis, with mounts that can be reused."],
+      ["What I did", "Stiffness calculations, CAD, FEA and the two-part mount design."]
+    ],
     story: [
       "Last year's car ran a decoupled system, so there was no front U-bar to start from. Its suspension settings were also really hard to adjust, so my main goal was a bar that's easy to change, light and affordable.",
       "Vehicle dynamics needed a stiffness of 50,000 Nm/rad, with a range of 40,000 to 100,000. With their help, I ran a lot of calculations to find the right lever arm length, bar diameters, material and mounting position. Splines weren't in the budget, so I chose to weld the lever arms on. That meant running the bar under the chassis instead of through it, which also keeps it clear of the steering and brakes.",
@@ -280,6 +303,11 @@ const PROJECTS = [
     title: "Roll hoop redesign",
     org: "McMaster Formula Electric",
     role: "Chassis and suspension design member",
+    quick: [
+      ["Problem", "Our main roll hoop is too tall, which adds weight and hurts aerodynamics."],
+      ["Solution", "A lighter hoop that sits 8 cm lower and 17 cm further forward."],
+      ["What I did", "Hoop design, drawings for every component, and FEA on the balsa wood hard-points."]
+    ],
     story: [
       "Our main roll hoop is very tall compared to the competition, which hurts us on both weight and aerodynamics. I designed a new one that follows all the FSAE safety rules and still fits around our chassis, firewall and suspension.",
       "My version sits 17 cm further forward and 8 cm lower. The side mounts moved 15 cm forward and the back mounts 20 cm. I also squared off the top curve, which makes it lighter and sleeker, and my mass estimates came out lower than the old design. I made the drawings for every component.",
@@ -297,12 +325,17 @@ const PROJECTS = [
     title: "MDL 1st Place - Marble balancing desk toy",
     org: "McMaster Designathon",
     role: "First place, team of four",
+    quick: [
+      ["Problem", "Office workers burn out and rarely leave their desks. We had 24 hours to help."],
+      ["Solution", "A tilting marble maze with 4:1 geared knobs for precise control."],
+      ["What I did", "Helped design and 3D print the game in a team of four."]
+    ],
     story: [
       "We had 24 hours to design and prototype a tabletop game that helps with office burnout. Ours is B-Balanced, a tilting marble maze that gets you up from your desk for a few minutes. It took first place.",
       "To make it precise to control, we built a 4:1 planetary gear set into each knob. Four turns of the knob make one turn at the board, so big hand movements become small, controlled tilts. Each knob controls one axis of a two-axis linkage, so the marble can roll in any direction.",
       "The knobs sit on bearings and are large and ridged, so they turn smoothly and don't need fine dexterity. The maze tops are magnetic, so you can swap them and trade with people you work with."
     ],
-    captions: ["The final design", "", "The planetary gear set"],
+    captions: ["The final design", "1st place prize", "The planetary gear set"],
     video: "",
     links: [
       { text: "View on Devpost", url: "https://devpost.com/software/b-balanced" }
@@ -315,6 +348,11 @@ const PROJECTS = [
     title: "Row-blox - Gamified exercise for muscular dystrophy",
     org: "MedSprint competition",
     role: "Top 10 finish, 24-hour challenge",
+    quick: [
+      ["Problem", "Exercise helps manage muscular dystrophy, but it's hard to stay motivated."],
+      ["Solution", "A rowing machine that adjusts to your strength and controls Roblox games."],
+      ["What I did", "All the background research, and the CAD for the housing."]
+    ],
     story: [
       "MedSprint gave us 24 hours to make an exercise tool that people with muscular dystrophy would actually want to use. Exercise helps manage the disease, but in a 2025 study of 830 people with neuromuscular conditions, only 33% did aerobic exercise and 25% did resistance exercise.",
       "One of the most discouraging parts is feeling weak halfway through a workout, so we designed a rowing machine that adjusts as you tire. When you pull the rope, it turns a motor and creates a back-voltage. The system uses that to work out how hard you're pulling and sets the resistance to match. Straps let you use your arms or your legs.",
@@ -333,6 +371,11 @@ const PROJECTS = [
     title: "Accessible scooper for client",
     org: "McMaster Course Project",
     role: "1P13 team project, subject matter expert",
+    quick: [
+      ["Problem", "Our client uses a wheelchair and can't easily twist or grip a regular dog waste scooper."],
+      ["Solution", "A 156 g folding scooper that closes with a light pull on a string."],
+      ["What I did", "The final concept, first prototype, CAD for the ring and connectors, and final assembly."]
+    ],
     story: [
       "Our client uses a wheelchair and has limited grip and wrist movement, so we made a dog waste scooper they can use without twisting or gripping. In our design, a light sideways pull on a string cinches the bag closed. They never have to tie it.",
       "I came up with the final concept and built the first prototype out of cardboard, yarn and pins. Then I modelled the ring and connectors in Inventor and assembled the final product. The way it folds was inspired by a white cane, with a tension string.",
@@ -432,7 +475,7 @@ const PROJECTS = [
 ];
 
 /* ==================== YOUR SKILLS ====================
-   The black scrolling sign, in this order. */
+   The scrolling sign, in this order. */
 const SKILLS = [
   "SolidWorks", "Inventor", "ANSYS", "FEA", "Technical drawings",
   "Machining", "3D printing", "Prototyping", "Microfluidic fabrication",
@@ -588,6 +631,11 @@ function fill(i) {
   current = i; const p = PROJECTS[i], next = after(i); paint(dlg, p);
   const close = el("button", "close", "Close"), title = el("div"), h = el("h3", "", p.title), cols = el("div", "cols"), figs = el("div", "figs"), story = el("div", "story"), foot = el("div", "foot"), on = el("button", "onward", `Next: ${PROJECTS[next].title}`);
   close.onclick = shut; h.id = "dt"; h.tabIndex = -1; title.append(h);
+  if (p.quick?.length) {
+    const quick = el("dl", "quick");
+    p.quick.forEach(([k, v]) => { const row = el("div"); row.append(el("dt", "", k), el("dd", "", v)); quick.append(row); });
+    cols.classList.add("brief"); cols.append(quick);
+  }
   p.story.forEach(t => story.append(el("p", "", t)));
   if (p.links?.length) {
     const row = el("p");
@@ -609,7 +657,7 @@ function fill(i) {
     }
     if (p.video) { const f = el("figure"); f.append(makeVideo(p.video, p.title)); figs.append(f); }
   })();
-  cols.append(figs, story); foot.append(on);
+  cols.prepend(figs); cols.append(story); foot.append(on);
   dlg.replaceChildren(close, title, el("p", "by", [p.org, p.role].filter(Boolean).join(". ")), cols, foot);
   setHash("#" + p.photo);
 }
